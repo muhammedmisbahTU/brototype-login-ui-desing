@@ -534,9 +534,9 @@
     transform: scale(0.88);
     animation: icon-cycle 12s infinite;
   }
-  .slide-icon:nth-child(1) { animation-delay: 0s; }
-  .slide-icon:nth-child(2) { animation-delay: 4s; }
-  .slide-icon:nth-child(3) { animation-delay: 8s; }
+  .si-1 { animation-delay: 0s; }
+  .si-2 { animation-delay: 4s; }
+  .si-3 { animation-delay: 8s; }
   .benefit-stack:hover .slide-icon { animation-play-state: paused; }
 
   @keyframes icon-cycle {
@@ -572,15 +572,28 @@
     box-shadow: 0 32px 64px -26px rgba(11, 29, 58, 0.34);
   }
 
-  /* Soft snow drift tucked left of the corner Santa hat */
-  .card-snow-left {
+  /* Crisp Visible Snow Accumulation aligned along top rim of right card */
+  .card-snow-shoulder {
     position: absolute;
-    top: -12px;
-    right: 92px;
-    width: 96px;
-    height: 22px;
+    top: -11px;
+    left: 6px;
+    width: 56px;
+    height: 28px;
     pointer-events: none;
     z-index: 4;
+    filter: drop-shadow(0 3px 5px rgba(11, 29, 58, 0.1));
+  }
+
+  .card-snow-drift {
+    position: absolute;
+    top: -14px;
+    left: 106px;
+    right: 76px;
+    width: calc(100% - 182px);
+    height: 34px;
+    pointer-events: none;
+    z-index: 4;
+    filter: drop-shadow(0 4px 7px rgba(11, 29, 58, 0.11));
   }
 
   /* Plush Inline SVG Santa Hat draped on Top-Right Card Corner */
@@ -597,6 +610,8 @@
 
   /* Top Crest Badge with Santa Hat */
   .crest-badge {
+    position: relative;
+    z-index: 5;
     width: 76px;
     height: 76px;
     margin: -84px 0 16px;
@@ -1135,7 +1150,8 @@
       margin: -72px 0 14px;
     }
 
-    .card-snow-left { width: 74px; right: 72px; }
+    .card-snow-shoulder { width: 44px; left: 4px; top: -10px; }
+    .card-snow-drift { left: 74px; right: 56px; width: calc(100% - 130px); height: 30px; top: -12px; }
     .card-corner-hat { width: 102px; top: -30px; right: -8px; }
   }
 
@@ -1321,7 +1337,7 @@
           </svg>
 
           <!-- Slide Icon 1: BRO Checklist + Loupe -->
-          <svg class="slide-icon" width="76" height="76" viewBox="0 0 80 80">
+          <svg class="slide-icon si-1" width="76" height="76" viewBox="0 0 80 80">
             <rect x="14" y="16" width="38" height="48" rx="6" fill="#EAF4FF" stroke="#0B1D3A" stroke-width="2"/>
             <path d="M25 16 V12 H41 V16" fill="none" stroke="#E0A526" stroke-width="3" stroke-linecap="round"/>
             <path d="M22 30 H44 M22 40 H38 M22 50 H34" stroke="#0B1D3A" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
@@ -1331,7 +1347,7 @@
           </svg>
 
           <!-- Slide Icon 2: Communication & Soft Skills -->
-          <svg class="slide-icon" width="76" height="76" viewBox="0 0 80 80">
+          <svg class="slide-icon si-2" width="76" height="76" viewBox="0 0 80 80">
             <rect x="12" y="18" width="40" height="28" rx="10" fill="#EAF4FF" stroke="#0B1D3A" stroke-width="2"/>
             <path d="M20 46 L16 55 L29 46" fill="#EAF4FF" stroke="#0B1D3A" stroke-width="2" stroke-linejoin="round"/>
             <circle cx="25" cy="32" r="2.6" fill="#9B1B4B"/><circle cx="32" cy="32" r="2.6" fill="#E0A526"/><circle cx="39" cy="32" r="2.6" fill="#0B1D3A"/>
@@ -1340,7 +1356,7 @@
           </svg>
 
           <!-- Slide Icon 3: Module-Wise Expert Exam -->
-          <svg class="slide-icon" width="76" height="76" viewBox="0 0 80 80">
+          <svg class="slide-icon si-3" width="76" height="76" viewBox="0 0 80 80">
             <polygon points="40,14 66,26 40,38 14,26" fill="#0B1D3A"/>
             <path d="M24 33 V48 C24 54, 56 54, 56 48 V33" fill="#EAF4FF" stroke="#0B1D3A" stroke-width="2"/>
             <path d="M62 28 V47" stroke="#E0A526" stroke-width="2.5" stroke-linecap="round"/>
@@ -1380,9 +1396,30 @@
   <section class="form-panel">
     <form class="card" action="#" method="get">
 
-      <!-- Soft snow drift beside the corner Santa hat -->
-      <svg class="card-snow-left" viewBox="0 0 120 26" aria-hidden="true">
-        <path d="M2 22 C18 4, 46 4, 64 14 C80 6, 100 8, 116 22 Z" fill="#EAF4FF" stroke="rgba(11,29,58,0.08)" stroke-width="1"/>
+      <!-- Visible snow accumulation aligned along top edge of card -->
+      <svg class="card-snow-shoulder" viewBox="0 0 64 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="snowCapA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="68%" stop-color="#EAF4FF"/>
+            <stop offset="100%" stop-color="#C5DCF3"/>
+          </linearGradient>
+        </defs>
+        <path d="M2 27 C4 11, 18 3, 36 5 C48 6, 56 12, 62 20 C52 24, 38 19, 26 23 C14 27, 6 30, 2 27 Z" fill="url(#snowCapA)" stroke="#B5CDE6" stroke-width="1.2"/>
+        <path d="M8 14 C18 7, 32 6, 46 10" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="card-snow-drift" viewBox="0 0 280 38" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="snowDriftGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="62%" stop-color="#EAF4FF"/>
+            <stop offset="100%" stop-color="#C2DAF2"/>
+          </linearGradient>
+        </defs>
+        <path d="M4 18 Q36 30 68 20 Q106 34 148 21 Q194 33 232 21 Q258 28 276 20 L276 14 L4 14 Z" fill="#C9DFF5"/>
+        <path d="M2 16 C18 3, 48 2, 74 11 C102 1, 146 2, 178 12 C204 2, 244 2, 276 15 C279 18, 273 22, 262 20 C244 17, 224 27, 198 22 C172 17, 144 30, 114 22 C86 16, 62 27, 38 20 C22 16, 8 22, 2 16 Z" fill="url(#snowDriftGrad)" stroke="#B5CDE6" stroke-width="1.2"/>
+        <path d="M16 11 C40 5, 62 6, 78 12 M116 9 C142 4, 166 7, 184 13 M212 10 C236 5, 256 7, 269 13" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
 
       <!-- Plush Santa Hat draped on top-right corner of card -->
@@ -1515,7 +1552,7 @@
       <!-- LOGIN BUTTON WITH SNOW CAP -->
       <div class="btn-wrap">
         <svg class="btn-snow-cap" viewBox="0 0 90 18" aria-hidden="true">
-          <path d="M3 16 C12 2, 34 2, 48 11 C62 4, 78 6, 86 16 Z" fill="#EAF4FF" stroke="rgba(11,29,58,0.12)" stroke-width="1"/>
+          <path d="M3 15 C12 2, 34 2, 48 11 C62 4, 78 6, 86 15 Q68 18 48 14 Q24 18 3 15 Z" fill="#FFFFFF" stroke="#B5CDE6" stroke-width="1.1"/>
         </svg>
         <button class="btn" type="submit">
           <svg class="lock-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
