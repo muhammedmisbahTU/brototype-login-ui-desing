@@ -599,7 +599,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 58px 30px 36px;
+    padding: 40px 30px 36px;
     background:
       radial-gradient(50% 40% at 90% 4%, rgba(224, 165, 38, 0.2), transparent 70%),
       radial-gradient(45% 40% at 15% 96%, rgba(155, 27, 75, 0.08), transparent 70%),
@@ -611,32 +611,21 @@
     min-width: 0;
     width: 100%;
     max-width: 455px;
-    padding: 46px 40px 30px;
+    padding: 42px 40px 30px;
     background: var(--white);
     border-radius: 30px;
     border: 1px solid rgba(11, 29, 58, 0.1);
     box-shadow: 0 32px 64px -26px rgba(11, 29, 58, 0.34);
   }
 
-  /* Crisp Visible Snow Accumulation aligned along top rim of right card */
-  .card-snow-shoulder {
-    position: absolute;
-    top: -11px;
-    left: 6px;
-    width: 56px;
-    height: 28px;
-    pointer-events: none;
-    z-index: 4;
-    filter: drop-shadow(0 3px 5px rgba(11, 29, 58, 0.1));
-  }
-
+  /* Continuous Snow Accumulation aligned along top rim of card up to corner Santa hat */
   .card-snow-drift {
     position: absolute;
     top: -14px;
-    left: 106px;
+    left: 6px;
     right: 76px;
-    width: calc(100% - 182px);
-    height: 34px;
+    width: calc(100% - 82px);
+    height: 36px;
     pointer-events: none;
     z-index: 4;
     filter: drop-shadow(0 4px 7px rgba(11, 29, 58, 0.11));
@@ -652,21 +641,6 @@
     pointer-events: none;
     z-index: 6;
     filter: drop-shadow(0 8px 14px rgba(11, 29, 58, 0.22));
-  }
-
-  /* Top Crest Badge with Santa Hat */
-  .crest-badge {
-    position: relative;
-    z-index: 5;
-    width: 76px;
-    height: 76px;
-    margin: -84px 0 16px;
-    border-radius: 50%;
-    background: var(--mid);
-    border: 3px solid var(--gold);
-    box-shadow: 0 0 0 6px var(--white), 0 14px 26px rgba(11, 29, 58, 0.22);
-    display: grid;
-    place-items: center;
   }
 
   .card-head {
@@ -1194,24 +1168,17 @@
 
     .form-panel {
       align-items: flex-start;
-      padding: 46px 14px 34px;
+      padding: 36px 14px 34px;
     }
 
     .card {
       width: 100%;
       max-width: 100%;
-      padding: 38px 18px 24px;
+      padding: 34px 18px 24px;
       border-radius: 24px;
     }
 
-    .crest-badge {
-      width: 62px;
-      height: 62px;
-      margin: -72px 0 14px;
-    }
-
-    .card-snow-shoulder { width: 44px; left: 4px; top: -10px; }
-    .card-snow-drift { left: 74px; right: 56px; width: calc(100% - 130px); height: 30px; top: -12px; }
+    .card-snow-drift { left: 6px; right: 56px; width: calc(100% - 62px); height: 30px; top: -12px; }
     .card-corner-hat { width: 102px; top: -30px; right: -8px; }
   }
 
@@ -1462,20 +1429,8 @@
   <section class="form-panel">
     <form class="card" action="#" method="get">
 
-      <!-- Visible snow accumulation aligned along top edge of card -->
-      <svg class="card-snow-shoulder" viewBox="0 0 64 32" aria-hidden="true">
-        <defs>
-          <linearGradient id="snowCapA" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="68%" stop-color="#EAF4FF"/>
-            <stop offset="100%" stop-color="#C5DCF3"/>
-          </linearGradient>
-        </defs>
-        <path d="M2 27 C4 11, 18 3, 36 5 C48 6, 56 12, 62 20 C52 24, 38 19, 26 23 C14 27, 6 30, 2 27 Z" fill="url(#snowCapA)" stroke="#B5CDE6" stroke-width="1.2"/>
-        <path d="M8 14 C18 7, 32 6, 46 10" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-
-      <svg class="card-snow-drift" viewBox="0 0 280 38" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Continuous visible snow accumulation aligned along top edge of card -->
+      <svg class="card-snow-drift" viewBox="0 0 360 38" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="snowDriftGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#FFFFFF"/>
@@ -1483,9 +1438,9 @@
             <stop offset="100%" stop-color="#C2DAF2"/>
           </linearGradient>
         </defs>
-        <path d="M4 18 Q36 30 68 20 Q106 34 148 21 Q194 33 232 21 Q258 28 276 20 L276 14 L4 14 Z" fill="#C9DFF5"/>
-        <path d="M2 16 C18 3, 48 2, 74 11 C102 1, 146 2, 178 12 C204 2, 244 2, 276 15 C279 18, 273 22, 262 20 C244 17, 224 27, 198 22 C172 17, 144 30, 114 22 C86 16, 62 27, 38 20 C22 16, 8 22, 2 16 Z" fill="url(#snowDriftGrad)" stroke="#B5CDE6" stroke-width="1.2"/>
-        <path d="M16 11 C40 5, 62 6, 78 12 M116 9 C142 4, 166 7, 184 13 M212 10 C236 5, 256 7, 269 13" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M6 19 Q50 31 96 20 Q150 35 204 21 Q258 33 308 21 Q336 28 356 20 L356 14 L6 14 Z" fill="#C9DFF5"/>
+        <path d="M2 18 C18 3, 56 2, 92 12 C128 2, 184 2, 224 12 C264 2, 316 2, 356 15 C359 18, 353 22, 340 20 C316 17, 290 27, 256 22 C222 17, 186 30, 148 22 C110 16, 78 27, 46 20 C26 16, 8 23, 2 18 Z" fill="url(#snowDriftGrad)" stroke="#B5CDE6" stroke-width="1.2"/>
+        <path d="M18 12 C48 6, 76 7, 98 13 M144 10 C180 5, 208 7, 232 13 M276 11 C308 5, 332 7, 348 13" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
 
       <!-- Plush Santa Hat draped on top-right corner of card -->
@@ -1524,15 +1479,6 @@
         <!-- Fluffy pom-pom resting on right side edge -->
         <circle cx="135" cy="107" r="15.5" fill="url(#pomGrad)" stroke="rgba(11,29,58,0.08)" stroke-width="1"/>
       </svg>
-
-      <!-- Santa Hat Crest Badge -->
-      <div class="crest-badge" aria-hidden="true">
-        <svg width="46" height="46" viewBox="0 0 64 64">
-          <path d="M12 46 C14 24, 28 10, 46 12 C44 20, 48 32, 54 46 Z" fill="#9B1B4B"/>
-          <rect x="8" y="42" width="48" height="13" rx="6.5" fill="#EAF4FF"/>
-          <circle cx="48" cy="11" r="6" fill="#EAF4FF" stroke="#E0A526" stroke-width="1.5"/>
-        </svg>
-      </div>
 
       <div class="card-head">
         <h1>Welcome to Student Portal</h1>
