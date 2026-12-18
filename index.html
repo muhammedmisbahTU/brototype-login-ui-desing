@@ -294,7 +294,7 @@
   .hero-copy h2 {
     font-family: var(--serif);
     font-weight: 700;
-    font-size: clamp(34px, 3.8vw, 54px);
+    font-size: clamp(32px, 3.6vw, 50px);
     line-height: 1.05;
     letter-spacing: -0.02em;
     color: var(--white);
@@ -304,6 +304,35 @@
     display: block;
     color: var(--gold);
     font-style: italic;
+  }
+
+  .merry-banner {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 14px;
+  }
+
+  .merry-banner span {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.3vw, 31px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--frost);
+    line-height: 1.1;
+  }
+
+  .merry-banner em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .merry-swoosh {
+    display: block;
+    width: clamp(160px, 16vw, 220px);
+    height: 11px;
+    margin-top: 3px;
+    opacity: 0.9;
   }
 
   /* 3D Rotating Tree + Tilted Benefit Carousel Stage */
@@ -1146,6 +1175,19 @@
       letter-spacing: -0.01em;
     }
 
+    .merry-banner {
+      margin-top: 10px;
+    }
+
+    .merry-banner span {
+      font-size: 21px;
+    }
+
+    .merry-swoosh {
+      width: 152px;
+      height: 9px;
+    }
+
     .scene {
       display: none;
     }
@@ -1322,6 +1364,12 @@
         Career-Focused
       </div>
       <h2>Learning<span>Benefits.</span></h2>
+      <div class="merry-banner">
+        <span>Merry <em>Christmas!</em></span>
+        <svg class="merry-swoosh" viewBox="0 0 220 12" aria-hidden="true">
+          <path d="M2 9 Q110 1 218 8" fill="none" stroke="#E0A526" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
     </div>
 
     <!-- 3D Rotating Tree + Original Stacked Benefits Carousel -->
