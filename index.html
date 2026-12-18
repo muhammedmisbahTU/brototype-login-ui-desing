@@ -1,1724 +1,1535 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0B1D3A">
-  <title>Brocamp Campus — Student Portal</title>
-  <style>
-    /* ==========================================================================
-       Design System — Strictly Mandated Palette:
-         Midnight : #0B1D3A
-         Frost    : #EAF4FF
-         Gold     : #E0A526
-         Berry    : #9B1B4B
-       Zero green main color, zero JS, zero images, zero external fonts/CDNs.
-       ========================================================================== */
-    :root {
-      --midnight: #0B1D3A;
-      --midnight-deep: #071429;
-      --midnight-mid: #12284B;
-      --frost: #EAF4FF;
-      --frost-bright: #F7FBFF;
-      --frost-soft: rgba(234, 244, 255, 0.76);
-      --gold: #E0A526;
-      --gold-bright: #F5C756;
-      --berry: #9B1B4B;
-      --berry-deep: #781239;
-      --berry-bright: #C82B65;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1D3A">
+<title>Brototype - Student Portal | Christmas Edition</title>
+<style>
+  /* =====================================================
+     DESIGN TOKENS — STRICT CHALLENGE PALETTE ONLY
+     Midnight #0B1D3A · Frost #EAF4FF · Gold #E0A526 · Berry #9B1B4B
+  ===================================================== */
+  :root {
+    --mid: #0B1D3A;
+    --mid-deep: #071429;
+    --mid-soft: rgba(11, 29, 58, 0.72);
+    --frost: #EAF4FF;
+    --frost-soft: rgba(234, 244, 255, 0.72);
+    --gold: #E0A526;
+    --berry: #9B1B4B;
+    --white: #FFFFFF;
+    --border: rgba(11, 29, 58, 0.14);
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--sans);
+    color: var(--mid);
+    background: var(--frost);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* =====================================================
+     SPLIT PAGE SHELL
+  ===================================================== */
+  .page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    position: relative;
+  }
+
+  /* =====================================================
+     LEFT FESTIVE SHOWCASE PANEL (MIDNIGHT)
+  ===================================================== */
+  .festive-panel {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--frost);
+    padding: 0 44px 28px;
+    border-radius: 0 48px 48px 0;
+    background:
+      radial-gradient(56% 42% at 32% 66%, rgba(224, 165, 38, 0.15), transparent 72%),
+      radial-gradient(55% 45% at 85% 15%, rgba(155, 27, 75, 0.16), transparent 70%),
+      linear-gradient(155deg, #10284e 0%, var(--mid) 58%, var(--mid-deep) 100%);
+    box-shadow:
+      20px 0 44px -12px rgba(11, 29, 58, 0.25),
+      6px 0 18px -4px rgba(11, 29, 58, 0.12);
+    z-index: 2;
+  }
+
+  /* Original Portal 40x40 Architectural Blueprint Grid + Twinkling Stars */
+  .festive-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(234, 244, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(234, 244, 255, 0.045) 1px, transparent 1px),
+      radial-gradient(1.5px 1.5px at 34px 48px, var(--frost), transparent),
+      radial-gradient(1px 1px at 142px 92px, var(--frost), transparent),
+      radial-gradient(1.5px 1.5px at 96px 168px, var(--gold), transparent),
+      radial-gradient(1px 1px at 195px 38px, var(--frost), transparent);
+    background-size: 40px 40px, 40px 40px, 220px 210px, 220px 210px, 220px 210px, 220px 210px;
+  }
+
+  /* Top-left subtle Frost Lens Flare (inspired by portal glass circle) */
+  .panel-lens {
+    position: absolute;
+    top: -110px;
+    left: -90px;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(234, 244, 255, 0.14) 0%, rgba(234, 244, 255, 0.04) 55%, transparent 70%);
+    border: 1px solid rgba(234, 244, 255, 0.1);
+    pointer-events: none;
+  }
+
+  /* Curved Dashed Loop SVG in top-right of festive panel */
+  .corner-loop {
+    position: absolute;
+    top: 22px;
+    right: -4px;
+    width: 84px;
+    height: 150px;
+    pointer-events: none;
+    opacity: 0.52;
+  }
+
+  /* Top Dual Bulb Light Strings */
+  .lights {
+    position: relative;
+    z-index: 5;
+    display: block;
+    width: calc(100% + 88px);
+    height: auto;
+    margin: 0 -44px;
+  }
+
+  .wire {
+    fill: none;
+    stroke: rgba(234, 244, 255, 0.38);
+    stroke-width: 1.5;
+  }
+
+  .lights use {
+    color: var(--frost);
+    opacity: 0.2;
+    transition: opacity 0.45s ease, filter 0.45s ease;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.68; }
+  }
+
+  /* String 1 turns ON when Phone is 10 valid digits */
+  body:has(#phone:valid) .l1 use,
+  body:has(#pass:valid) .l2 use {
+    opacity: 1;
+    filter:
+      drop-shadow(0 0 5px rgba(224, 165, 38, 0.95))
+      drop-shadow(0 0 14px rgba(224, 165, 38, 0.55));
+    animation: twinkle 1.9s ease-in-out infinite;
+  }
+
+  body:has(#phone:valid) .l1 use:nth-of-type(3n+1),
+  body:has(#pass:valid) .l2 use:nth-of-type(3n+1) { color: var(--gold); }
+
+  body:has(#phone:valid) .l1 use:nth-of-type(3n+2),
+  body:has(#pass:valid) .l2 use:nth-of-type(3n+2) { color: var(--berry); }
+
+  body:has(#phone:valid) .l1 use:nth-of-type(2n),
+  body:has(#pass:valid) .l2 use:nth-of-type(2n) { animation-delay: 0.65s; }
+
+  /* Ambient Gold/Berry Glow Boost across Panel when both valid */
+  .ambient-unlock {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(60% 35% at 50% 6%, rgba(224, 165, 38, 0.22), transparent 70%),
+      radial-gradient(50% 45% at 32% 65%, rgba(224, 165, 38, 0.16), transparent 70%);
+    transition: opacity 0.55s ease;
+  }
+
+  body:has(#phone:valid):has(#pass:valid) .ambient-unlock {
+    opacity: 1;
+  }
+
+  /* Header Bar: Top-Left Authentic Brototype SVG */
+  .panel-top {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    align-items: flex-start;
+    margin-top: 8px;
+  }
+
+  .brand-lockup {
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .brand-lockup svg {
+    display: block;
+    width: 204px;
+    height: auto;
+  }
+
+  /* Hanging Tech-Themed Holiday Ornaments (clear top-right sky) */
+  .hanging-rack {
+    position: absolute;
+    top: 66px;
+    right: 54px;
+    z-index: 4;
+    display: flex;
+    gap: 22px;
+    pointer-events: none;
+  }
+
+  .hanger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: gentle-sway 5.5s ease-in-out infinite alternate;
+  }
+
+  .hanger:nth-child(2) { animation-delay: -1.8s; animation-duration: 6.4s; }
+  .hanger:nth-child(3) { animation-delay: -3.2s; animation-duration: 5.9s; }
+
+  @keyframes gentle-sway {
+    from { transform: rotate(-2.5deg); }
+    to   { transform: rotate(2.5deg); }
+  }
+
+  .h-cord {
+    width: 1.5px;
+    background: linear-gradient(to bottom, rgba(234, 244, 255, 0.12), rgba(234, 244, 255, 0.45));
+  }
+
+  .h-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: rgba(234, 244, 255, 0.08);
+    border: 1px solid rgba(234, 244, 255, 0.24);
+    box-shadow: 0 10px 22px rgba(7, 20, 41, 0.45);
+    display: grid;
+    place-items: center;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .h1 .h-cord { height: 74px; }
+  .h1 .h-badge { transform: rotate(8deg); }
+  .h2 .h-cord { height: 46px; }
+  .h2 .h-badge { transform: rotate(-6deg); }
+  .h3 .h-cord { height: 62px; }
+  .h3 .h-badge { transform: rotate(7deg); }
+
+  body:has(#phone:valid):has(#pass:valid) .h-badge {
+    border-color: rgba(224, 165, 38, 0.65);
+    box-shadow: 0 0 16px rgba(224, 165, 38, 0.28), 0 10px 22px rgba(7, 20, 41, 0.45);
+  }
+
+  /* Headline Copy matching Portal + Festive Craft */
+  .hero-copy {
+    position: relative;
+    z-index: 5;
+    margin-top: 26px;
+  }
+
+  .season-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .hero-copy h2 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(34px, 3.8vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+
+  .hero-copy h2 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* 3D Rotating Tree + Tilted Benefit Carousel Stage */
+  .scene {
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+    margin: 10px -44px -28px;
+    padding: 10px 44px 42px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .hill-back {
+    position: absolute;
+    left: -14%;
+    right: -14%;
+    bottom: -156px;
+    height: 225px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(234, 244, 255, 0.28), rgba(234, 244, 255, 0.08));
+    z-index: 1;
+  }
+
+  .hill-front {
+    position: absolute;
+    left: -12%;
+    right: -12%;
+    bottom: -165px;
+    height: 215px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--frost) 0%, #d2e2f3 100%);
+    z-index: 2;
+  }
+
+  /* Warm Gold Tree Aura that intensifies as lights turn on */
+  .tree-aura {
+    position: absolute;
+    left: 2%;
+    bottom: 8%;
+    width: 56%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(224, 165, 38, 0.24), transparent 66%);
+    pointer-events: none;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    opacity: 0.72;
+  }
+
+  body:has(#phone:valid) .tree-aura { opacity: 0.92; transform: scale(1.06); }
+  body:has(#phone:valid):has(#pass:valid) .tree-aura { opacity: 1; transform: scale(1.14); }
+
+  /* 4-Plane 3D Spinning SVG Tree */
+  .stage {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    max-height: 410px;
+    aspect-ratio: 320 / 345;
+    perspective: 1100px;
+    margin-left: 2%;
+    flex-shrink: 0;
+  }
+
+  .spin {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: spin-tree 28s linear infinite;
+  }
+
+  .stage:hover .spin {
+    animation-duration: 14s;
+  }
+
+  .spin svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .spin svg:nth-child(2) { transform: rotateY(45deg); }
+  .spin svg:nth-child(3) { transform: rotateY(90deg); }
+  .spin svg:nth-child(4) { transform: rotateY(135deg); }
+
+  @keyframes spin-tree {
+    to { transform: rotateY(360deg); }
+  }
+
+  /* Pure-CSS 3-Slide Tilted Benefits Showcase (Original Portal DNA!) */
+  .benefit-stack {
+    position: relative;
+    z-index: 4;
+    width: 248px;
+    margin-bottom: 58px;
+    margin-right: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Upper tilted 3D icon card (+7deg) */
+  .benefit-visual-card {
+    position: relative;
+    width: 158px;
+    height: 148px;
+    background: var(--white);
+    border-radius: 26px;
+    transform: rotate(6deg);
+    box-shadow: 0 22px 44px rgba(7, 20, 41, 0.42);
+    border: 2px solid rgba(224, 165, 38, 0.35);
+    display: grid;
+    place-items: center;
+    margin-bottom: -14px;
+    z-index: 2;
+    transition: transform 0.35s ease;
+  }
+
+  .benefit-stack:hover .benefit-visual-card {
+    transform: rotate(2deg) translateY(-4px);
+  }
+
+  /* Yellow & Berry star accents mirroring student.brototype.com card corners */
+  .spark-gold {
+    position: absolute;
+    top: -16px;
+    left: -18px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .spark-berry {
+    position: absolute;
+    bottom: -14px;
+    right: -18px;
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Snow cap tucked onto upper card top edge */
+  .mini-snow-cap {
+    position: absolute;
+    top: -4px;
+    left: 14px;
+    width: 68px;
+    height: 14px;
+    pointer-events: none;
+  }
+
+  /* Lower tilted benefit caption card (-4deg) with 3-Slide CSS Keyframe Carousel */
+  .benefit-text-card {
+    position: relative;
+    width: 248px;
+    min-height: 112px;
+    padding: 24px 18px 26px;
+    background: var(--frost);
+    color: var(--mid);
+    border-radius: 22px;
+    border-left: 5px solid var(--gold);
+    transform: rotate(-3.5deg);
+    box-shadow: 0 20px 42px rgba(7, 20, 41, 0.44);
+    overflow: hidden;
+    transition: transform 0.35s ease;
+  }
+
+  .benefit-stack:hover .benefit-text-card {
+    transform: rotate(-1deg);
+  }
+
+  .slide-viewport {
+    position: relative;
+    min-height: 58px;
+  }
+
+  .slide-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: slide-cycle 12s infinite;
+  }
+
+  .slide-item:nth-child(1) { animation-delay: 0s; }
+  .slide-item:nth-child(2) { animation-delay: 4s; }
+  .slide-item:nth-child(3) { animation-delay: 8s; }
+
+  .benefit-stack:hover .slide-item,
+  .benefit-stack:hover .dot-pip {
+    animation-play-state: paused;
+  }
+
+  @keyframes slide-cycle {
+    0%, 28%   { opacity: 1; transform: translateY(0); }
+    33%, 95%  { opacity: 0; transform: translateY(-6px); }
+    100%      { opacity: 0; transform: translateY(6px); }
+  }
+
+  .slide-item strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--berry);
+    margin-bottom: 4px;
+  }
+
+  .slide-item p {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--mid-soft);
+  }
+
+  /* Pure-CSS synced dots */
+  .slide-dots {
+    position: absolute;
+    left: 18px;
+    bottom: 10px;
+    display: flex;
+    gap: 5px;
+  }
+
+  .dot-pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(11, 29, 58, 0.22);
+    animation: dot-cycle 12s infinite;
+  }
+
+  .dot-pip:nth-child(1) { animation-delay: 0s; }
+  .dot-pip:nth-child(2) { animation-delay: 4s; }
+  .dot-pip:nth-child(3) { animation-delay: 8s; }
+
+  @keyframes dot-cycle {
+    0%, 28%  { width: 16px; background: var(--gold); }
+    33%, 100%{ width: 6px; background: rgba(11, 29, 58, 0.22); }
+  }
+
+  /* Also swap SVG inside upper card cleanly with slides */
+  .slide-icon {
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.88);
+    animation: icon-cycle 12s infinite;
+  }
+  .slide-icon:nth-child(1) { animation-delay: 0s; }
+  .slide-icon:nth-child(2) { animation-delay: 4s; }
+  .slide-icon:nth-child(3) { animation-delay: 8s; }
+  .benefit-stack:hover .slide-icon { animation-play-state: paused; }
+
+  @keyframes icon-cycle {
+    0%, 28%  { opacity: 1; transform: scale(1); }
+    33%, 100%{ opacity: 0; transform: scale(0.88); }
+  }
+
+  /* =====================================================
+     RIGHT LOGIN FORM PANEL (FROST)
+  ===================================================== */
+  .form-panel {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 58px 30px 36px;
+    background:
+      radial-gradient(50% 40% at 90% 4%, rgba(224, 165, 38, 0.2), transparent 70%),
+      radial-gradient(45% 40% at 15% 96%, rgba(155, 27, 75, 0.08), transparent 70%),
+      var(--frost);
+  }
+
+  .card {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    max-width: 455px;
+    padding: 46px 40px 30px;
+    background: var(--white);
+    border-radius: 30px;
+    border: 1px solid rgba(11, 29, 58, 0.1);
+    box-shadow: 0 32px 64px -26px rgba(11, 29, 58, 0.34);
+  }
+
+  /* Organic SVG Snow Drift Caps sitting clear of top-left crest badge */
+  .card-snow-left {
+    position: absolute;
+    top: -12px;
+    right: 126px;
+    width: 98px;
+    height: 22px;
+    pointer-events: none;
+  }
+
+  .card-snow-right {
+    position: absolute;
+    top: -11px;
+    right: 22px;
+    width: 94px;
+    height: 22px;
+    pointer-events: none;
+  }
+
+  /* Top Crest Badge with Santa Hat */
+  .crest-badge {
+    width: 76px;
+    height: 76px;
+    margin: -84px 0 16px;
+    border-radius: 50%;
+    background: var(--mid);
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 6px var(--white), 0 14px 26px rgba(11, 29, 58, 0.22);
+    display: grid;
+    place-items: center;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-head h1 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 2.2vw, 28px);
+    line-height: 1.15;
+    color: var(--mid);
+  }
+
+  .sub {
+    margin: 8px 0 24px;
+    max-width: 38ch;
+    color: var(--mid-soft);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--mid);
+  }
+
+  .inp {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    height: 54px;
+    background: var(--frost);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .inp:focus-within {
+    background: var(--white);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(224, 165, 38, 0.28);
+  }
+
+  .pre {
+    align-self: stretch;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 14px;
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--mid);
+    color: var(--frost);
+    flex-shrink: 0;
+  }
+
+  .in-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(234, 244, 255, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(224, 165, 38, 0.45);
+  }
+
+  input {
+    flex: 1 1 0%;
+    width: 0;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 15.5px;
+    padding: 0 14px;
+    color: var(--mid);
+    outline: 0;
+  }
+
+  input::placeholder {
+    color: rgba(11, 29, 58, 0.5);
+  }
+
+  .ok {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-right: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .field:has(input:valid) .inp {
+    border-color: var(--gold);
+  }
+
+  .field:has(input:valid) .ok {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .field:has(#phone:not(:placeholder-shown):invalid) .inp {
+    border-color: var(--berry);
+  }
+
+  /* Required Santa Validation Error */
+  .err {
+    display: none;
+    margin-top: 8px;
+    color: var(--berry);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .err p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .err p::before {
+    content: "!";
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--berry);
+    color: var(--frost);
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+
+  .err small {
+    display: block;
+    margin: 3px 0 0 25px;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--mid-soft);
+  }
+
+  .field:has(#phone:not(:placeholder-shown):invalid) .err {
+    display: block;
+  }
+
+  .help {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--mid-soft);
+  }
+
+  /* Forgot Password + Authentic Portal Pure-CSS Hover Info Tooltip */
+  .row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    margin: -4px 0 22px;
+    position: relative;
+  }
+
+  .row a {
+    color: var(--berry);
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: none;
+  }
+
+  .row a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .info-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .info-trigger {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(11, 29, 58, 0.35);
+    color: rgba(11, 29, 58, 0.7);
+    font-size: 11px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    cursor: help;
+    background: transparent;
+  }
+
+  .info-popover {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: 245px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--mid);
+    color: var(--frost);
+    font-size: 12px;
+    line-height: 1.45;
+    box-shadow: 0 14px 30px rgba(11, 29, 58, 0.28);
+    border: 1px solid rgba(224, 165, 38, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .info-wrap:hover .info-popover,
+  .info-wrap:focus-within .info-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* Login Button with Snow Cap Accent (Concept 1 & 2 steal!) */
+  .btn-wrap {
+    position: relative;
+  }
+
+  .btn-snow-cap {
+    position: absolute;
+    top: -6px;
+    left: 16px;
+    width: 82px;
+    height: 16px;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  form:valid .btn-snow-cap {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .btn {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 56px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 16.5px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--frost);
+    background: linear-gradient(120deg, var(--berry) 0%, #7d123a 100%);
+    box-shadow:
+      0 0 0 3px rgba(224, 165, 38, 0.55),
+      0 14px 26px -8px rgba(155, 27, 75, 0.55);
+    transition: transform 0.18s ease, background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  }
+
+  /* Disabled visual state until BOTH fields are valid (never blocks native validation) */
+  form:not(:valid) .btn {
+    cursor: not-allowed;
+    color: rgba(11, 29, 58, 0.48);
+    background: rgba(11, 29, 58, 0.09);
+    box-shadow: none;
+  }
+
+  form:not(:valid) .btn .arrow-icon { display: none; }
+  form:valid .btn .lock-icon { display: none; }
+
+  form:valid .btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 3px rgba(224, 165, 38, 0.8),
+      0 18px 30px -8px rgba(155, 27, 75, 0.65);
+  }
+
+  /* Gloss shimmer sweep on unlocked button */
+  form:valid .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transform: translateX(-140%);
+    transition: transform 0.65s ease;
+  }
+
+  form:valid .btn:hover::after {
+    transform: translateX(260%);
+  }
+
+  /* Progressive status helper */
+  .note {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--mid-soft);
+  }
+
+  .note span { display: none; }
+  .note .n0 { display: inline; }
+  form:has(#phone:valid) .n0 { display: none; }
+  form:has(#phone:valid):not(:valid) .n1 { display: inline; }
+  form:valid .n2 { display: inline; color: var(--berry); font-weight: 600; }
+
+  .card-foot {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(224, 165, 38, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--mid-soft);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+  }
+
+  .snow-status {
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(11, 29, 58, 0.56);
+  }
+
+  .snow-status .paused { display: none; color: var(--berry); }
+  body:has(input:focus) .snow-status .active { display: none; }
+  body:has(input:focus) .snow-status .paused { display: inline; }
+
+  /* =====================================================
+     PURE CSS :TARGET FORGOT PASSWORD SHEET (ZERO JS!)
+  ===================================================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(7, 20, 41, 0.72);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .modal-backdrop:target {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-box {
+    width: min(100%, 400px);
+    background: var(--white);
+    color: var(--mid);
+    border-radius: 24px;
+    padding: 28px 26px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 28px 60px rgba(7, 20, 41, 0.45);
+  }
+
+  .modal-box h3 {
+    font-family: var(--serif);
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+
+  .modal-box p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--mid-soft);
+    margin-bottom: 18px;
+  }
+
+  .modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--mid);
+    color: var(--frost);
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: none;
+  }
+
+  /* =====================================================
+     3-LAYER CSS SNOWFALL (PAUSES WHEN INPUT IS FOCUSED)
+  ===================================================== */
+  .snow,
+  .snow::before,
+  .snow::after {
+    content: "";
+    position: fixed;
+    inset: -32px;
+    pointer-events: none;
+    z-index: 50;
+    --f: #fff 0 2px, rgba(11, 29, 58, 0.24) 3px, transparent 4.5px;
+    --g: #fff 0 1.2px, rgba(11, 29, 58, 0.22) 2.2px, transparent 3.2px;
+  }
+
+  .snow {
+    background-image:
+      radial-gradient(circle at 24px 30px, var(--f)),
+      radial-gradient(circle at 154px 92px, var(--f)),
+      radial-gradient(circle at 82px 192px, var(--f)),
+      radial-gradient(circle at 212px 160px, var(--f));
+    background-size: 260px 260px;
+    animation: fall 11s linear infinite, sway 5s ease-in-out infinite alternate;
+  }
+
+  .snow::before {
+    background-image:
+      radial-gradient(circle at 42px 60px, var(--g)),
+      radial-gradient(circle at 132px 24px, var(--g)),
+      radial-gradient(circle at 92px 142px, var(--g)),
+      radial-gradient(circle at 22px 164px, var(--g));
+    background-size: 180px 180px;
+    animation: fall2 7.5s linear infinite, sway 4s ease-in-out infinite alternate-reverse;
+  }
+
+  .snow::after {
+    background-image:
+      radial-gradient(circle at 60px 52px, var(--f)),
+      radial-gradient(circle at 234px 134px, var(--f)),
+      radial-gradient(circle at 142px 250px, var(--f));
+    background-size: 320px 320px;
+    animation: fall3 15s linear infinite, sway 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes fall  { to { background-position: 0 260px; } }
+  @keyframes fall2 { to { background-position: 0 180px; } }
+  @keyframes fall3 { to { background-position: 0 320px; } }
+  @keyframes sway  { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+
+  body:has(input:focus) .snow,
+  body:has(input:focus) .snow::before,
+  body:has(input:focus) .snow::after {
+    animation-play-state: paused;
+  }
+
+  /* =====================================================
+     MOBILE RESPONSIVENESS (375PX & TABLET)
+  ===================================================== */
+  @media (max-width: 960px) {
+    .hanging-rack { display: none; }
+    .benefit-stack { width: 224px; margin-bottom: 42px; }
+    .benefit-text-card { width: 224px; }
+  }
+
+  @media (max-width: 820px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    @media (pointer: fine) {
-      html {
-        overscroll-behavior: none;
-      }
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: var(--font-sans);
-      background-color: var(--midnight);
-      color: var(--midnight);
-      overflow-x: hidden;
-      position: relative;
-      line-height: 1.5;
-      -webkit-tap-highlight-color: rgba(155, 27, 75, 0.14);
-    }
-
-    /* Accessible skip link */
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 12px;
-      z-index: 100;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: var(--gold);
-      color: var(--midnight-deep);
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-    }
-
-    .skip-link:focus-visible {
-      left: 14px;
-      outline: 2px solid var(--frost);
-      outline-offset: 2px;
-    }
-
-    /* ==========================================================================
-       Keyframe Motion (Compositor-Friendly transform & opacity)
-       ========================================================================== */
-    @keyframes sleigh-glide {
-      0%, 100% {
-        transform: translate3d(0, 0, 0) rotate(-1.5deg);
-      }
-      50% {
-        transform: translate3d(8px, -5px, 0) rotate(1.5deg);
-      }
-    }
-
-    @keyframes trail-flow {
-      from { stroke-dashoffset: 0; }
-      to   { stroke-dashoffset: -44; }
-    }
-
-    @keyframes star-twinkle {
-      0%, 100% {
-        opacity: 0.6;
-        transform: scale(0.92);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.1);
-      }
-    }
-
-    @keyframes bulb-breathe {
-      0%, 100% { filter: brightness(1); }
-      50%      { filter: brightness(1.18); }
-    }
-
-    @keyframes btn-sheen {
-      0%        { transform: translateX(-140%) skewX(-22deg); }
-      42%, 100% { transform: translateX(260%) skewX(-22deg); }
-    }
-
-    @keyframes error-nudge {
-      0%   { transform: translateX(-4px); }
-      40%  { transform: translateX(3px); }
-      75%  { transform: translateX(-2px); }
-      100% { transform: translateX(0); }
-    }
-
-    /* ==========================================================================
-       CSS Snowfall Layer (Compulsory Requirement #7)
-       Pauses immediately while any input field is focused, resumes afterwards.
-       ========================================================================== */
-    .snow-stage {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 40;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -12vh;
-      color: var(--frost);
-      opacity: 0.72;
-      will-change: transform;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-      animation-play-state: running;
-    }
-
-    .snowflake svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 0 4px rgba(234, 244, 255, 0.5));
-    }
-
-    .snowflake--dot {
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--frost-bright) 20%, rgba(234, 244, 255, 0.28) 72%, transparent 100%);
-    }
-
-    .snowflake--bokeh {
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(234, 244, 255, 0.5) 0%, rgba(234, 244, 255, 0.06) 70%, transparent 100%);
-      filter: blur(1px);
-    }
-
-    body:has(input:focus) .snowflake {
-      animation-play-state: paused;
-    }
-
-    @keyframes snow-drift-a {
-      0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); }
-      25%  { transform: translate3d(16px, 22vh, 0) rotate(90deg); }
-      50%  { transform: translate3d(28px, 54vh, 0) rotate(180deg); }
-      75%  { transform: translate3d(8px, 86vh, 0) rotate(270deg); }
-      100% { transform: translate3d(-14px, 116vh, 0) rotate(360deg); }
-    }
-
-    @keyframes snow-drift-b {
-      0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); }
-      25%  { transform: translate3d(-16px, 22vh, 0) rotate(-90deg); }
-      50%  { transform: translate3d(-28px, 54vh, 0) rotate(-180deg); }
-      75%  { transform: translate3d(-6px, 86vh, 0) rotate(-270deg); }
-      100% { transform: translate3d(16px, 116vh, 0) rotate(-360deg); }
-    }
-
-    .sf-1  { left: 3%;  width: 14px; height: 14px; opacity: 0.76; animation: snow-drift-a 12.5s -2s infinite linear; }
-    .sf-2  { left: 7%;  width: 6px;  height: 6px;  opacity: 0.52; animation: snow-drift-b 10s -7s infinite linear; }
-    .sf-3  { left: 12%; width: 15px; height: 15px; opacity: 0.68; animation: snow-drift-b 15s -5s infinite linear; }
-    .sf-4  { left: 17%; width: 11px; height: 11px; opacity: 0.38; animation: snow-drift-a 18s -9s infinite linear; }
-    .sf-5  { left: 22%; width: 12px; height: 12px; opacity: 0.74; animation: snow-drift-a 13.5s -3s infinite linear; }
-    .sf-6  { left: 27%; width: 6px;  height: 6px;  opacity: 0.58; animation: snow-drift-b 11.5s -1s infinite linear; }
-    .sf-7  { left: 32%; width: 14px; height: 14px; opacity: 0.64; animation: snow-drift-b 16.5s -11s infinite linear; }
-    .sf-8  { left: 37%; width: 5px;  height: 5px;  opacity: 0.45; animation: snow-drift-a 9.5s -4s infinite linear; }
-    .sf-9  { left: 42%; width: 13px; height: 13px; opacity: 0.70; animation: snow-drift-a 14.5s -8s infinite linear; }
-    .sf-10 { left: 47%; width: 8px;  height: 8px;  opacity: 0.50; animation: snow-drift-b 12s -6s infinite linear; }
-    .sf-11 { left: 52%; width: 16px; height: 16px; opacity: 0.55; animation: snow-drift-b 17.5s -13s infinite linear; }
-    .sf-12 { left: 56%; width: 6px;  height: 6px;  opacity: 0.44; animation: snow-drift-a 10.5s -2s infinite linear; }
-    .sf-13 { left: 61%; width: 11px; height: 11px; opacity: 0.42; animation: snow-drift-a 14s -10s infinite linear; }
-    .sf-14 { left: 66%; width: 14px; height: 14px; opacity: 0.32; animation: snow-drift-b 19s -4s infinite linear; }
-    .sf-15 { left: 71%; width: 14px; height: 14px; opacity: 0.46; animation: snow-drift-b 16s -9s infinite linear; }
-    .sf-16 { left: 76%; width: 6px;  height: 6px;  opacity: 0.40; animation: snow-drift-a 11s -5s infinite linear; }
-    .sf-17 { left: 81%; width: 13px; height: 13px; opacity: 0.50; animation: snow-drift-a 13.5s -1s infinite linear; }
-    .sf-18 { left: 85%; width: 5px;  height: 5px;  opacity: 0.36; animation: snow-drift-b 9.2s -7s infinite linear; }
-    .sf-19 { left: 90%; width: 14px; height: 14px; opacity: 0.48; animation: snow-drift-b 15.2s -12s infinite linear; }
-    .sf-20 { left: 95%; width: 8px;  height: 8px;  opacity: 0.44; animation: snow-drift-a 11.8s -3s infinite linear; }
-    .sf-21 { left: 15%; width: 8px;  height: 8px;  opacity: 0.60; animation: snow-drift-a 12.2s -8s infinite linear; }
-    .sf-22 { left: 45%; width: 10px; height: 10px; opacity: 0.58; animation: snow-drift-b 13.8s -10s infinite linear; }
-    .sf-23 { left: 74%; width: 9px;  height: 9px;  opacity: 0.40; animation: snow-drift-a 15s -7s infinite linear; }
-    .sf-24 { left: 88%; width: 15px; height: 15px; opacity: 0.28; animation: snow-drift-b 20s -14s infinite linear; }
-
-    /* ==========================================================================
-       Main Flipped Shell (Compulsory Requirement #1)
-       Desktop (1440px): Full-bleed Midnight Canvas LEFT | Frost Login RIGHT
-       Mobile  (375px) : Compact Midnight Header TOP    | Frost Login BOTTOM
-       ========================================================================== */
-    .portal-shell {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      background: var(--frost);
-    }
-
-    /* ==========================================================================
-       LEFT PANEL (Desktop) / HEADER (Mobile): Unbroken Night Sky & Twin Garlands
-       ========================================================================== */
     .festive-panel {
-      position: relative;
-      background:
-        radial-gradient(circle at 20% 16%, rgba(224, 165, 38, 0.12) 0%, transparent 44%),
-        radial-gradient(circle at 82% 52%, rgba(155, 27, 75, 0.18) 0%, transparent 48%),
-        linear-gradient(172deg, var(--midnight-deep) 0%, var(--midnight) 58%, var(--midnight-mid) 100%);
-      color: var(--frost);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      border-right: 1px solid rgba(224, 165, 38, 0.22);
-    }
-
-    /* Subtle architectural grid texture */
-    .festive-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(234, 244, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(234, 244, 255, 0.035) 1px, transparent 1px);
-      background-size: 40px 40px;
-      mask-image: radial-gradient(circle at 50% 42%, black 28%, transparent 88%);
-      pointer-events: none;
-    }
-
-    .festive-header {
-      position: relative;
-      z-index: 3;
-      padding: 28px 46px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .brand-wordmark {
-      display: inline-flex;
-      align-items: center;
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      line-height: 1;
-    }
-
-    .brand-bro {
-      background: var(--frost);
-      color: var(--midnight);
-      padding: 4px 8px;
-      border-radius: 5px;
-      margin-right: 4px;
-    }
-
-    .brand-totype {
-      color: var(--frost);
-    }
-
-    .brand-sub {
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-
-    .season-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.96rem;
-      color: var(--frost-soft);
-    }
-
-    .season-mark svg {
-      width: 15px;
-      height: 15px;
-      color: var(--gold);
-      flex-shrink: 0;
-    }
-
-    /* ==========================================================================
-       Edge-to-Edge Twin Festive Light Garlands (Compulsory Requirement #4)
-       Both OFF at first.
-       Garland 1 cascade-lights when #phone is :valid.
-       Garland 2 cascade-lights when #password is :valid.
-       ========================================================================== */
-    .garland-stage {
-      position: relative;
-      z-index: 3;
-      padding: 8px 0 4px;
-    }
-
-    .light-string {
-      position: relative;
       width: 100%;
+      padding: 0 20px 26px;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 14px 34px -10px rgba(11, 29, 58, 0.35);
     }
 
-    .light-string + .light-string {
-      margin-top: 4px;
+    .lights {
+      width: calc(100% + 40px);
+      margin: 0 -20px;
     }
 
-    .light-wire {
-      display: block;
-      width: 100%;
-      height: 26px;
-      overflow: visible;
+    .panel-top {
+      margin-top: 6px;
     }
 
-    .light-wire-path {
-      transition: stroke 0.45s ease;
+    .brand-lockup svg {
+      width: 170px;
     }
 
-    body:has(#phone:valid) .light-string--phone .light-wire-path,
-    body:has(#login-success:target) .light-string--phone .light-wire-path {
-      stroke: rgba(224, 165, 38, 0.72);
-    }
-
-    body:has(#password:valid) .light-string--password .light-wire-path,
-    body:has(#login-success:target) .light-string--password .light-wire-path {
-      stroke: rgba(200, 43, 101, 0.72);
-    }
-
-    .bulbs-row {
-      display: grid;
-      grid-template-columns: repeat(11, 1fr);
-      align-items: start;
-      margin-top: -18px;
-      padding: 0 24px;
-    }
-
-    .bulb-node {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-
-    /* Smooth catenary sag across 11 bulbs */
-    .bulb-node:nth-child(1),
-    .bulb-node:nth-child(11) { transform: translateY(-3px); }
-    .bulb-node:nth-child(2),
-    .bulb-node:nth-child(10) { transform: translateY(2px); }
-    .bulb-node:nth-child(3),
-    .bulb-node:nth-child(9)  { transform: translateY(6px); }
-    .bulb-node:nth-child(4),
-    .bulb-node:nth-child(8)  { transform: translateY(9px); }
-    .bulb-node:nth-child(5),
-    .bulb-node:nth-child(7)  { transform: translateY(11px); }
-    .bulb-node:nth-child(6)  { transform: translateY(12px); }
-
-    .bulb-socket {
-      width: 8px;
-      height: 5px;
-      border-radius: 2px 2px 1px 1px;
-      background: #173059;
-      border: 1px solid rgba(234, 244, 255, 0.28);
-    }
-
-    .bulb-glass {
-      width: 14px;
-      height: 20px;
-      border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
-      background: radial-gradient(circle at 38% 35%, rgba(234, 244, 255, 0.22), rgba(234, 244, 255, 0.04) 70%);
-      border: 1px solid rgba(234, 244, 255, 0.24);
-      position: relative;
-      transition:
-        background-color 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.4s ease,
-        transform 0.35s var(--ease-out);
-    }
-
-    .bulb-glass::before {
-      content: "";
-      position: absolute;
-      inset: -12px;
-      border-radius: 50%;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s ease;
-    }
-
-    .bulb-glass::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 4px;
-      width: 3px;
-      height: 7px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      border: 1px solid rgba(234, 244, 255, 0.22);
-      border-bottom: none;
-      transition: border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    /* Sequential cascade across the 11 bulbs */
-    .bulb-node:nth-child(1)  .bulb-glass, .bulb-node:nth-child(1)  .bulb-glass::after { transition-delay: 0ms; }
-    .bulb-node:nth-child(2)  .bulb-glass, .bulb-node:nth-child(2)  .bulb-glass::after { transition-delay: 35ms; }
-    .bulb-node:nth-child(3)  .bulb-glass, .bulb-node:nth-child(3)  .bulb-glass::after { transition-delay: 70ms; }
-    .bulb-node:nth-child(4)  .bulb-glass, .bulb-node:nth-child(4)  .bulb-glass::after { transition-delay: 105ms; }
-    .bulb-node:nth-child(5)  .bulb-glass, .bulb-node:nth-child(5)  .bulb-glass::after { transition-delay: 140ms; }
-    .bulb-node:nth-child(6)  .bulb-glass, .bulb-node:nth-child(6)  .bulb-glass::after { transition-delay: 175ms; }
-    .bulb-node:nth-child(7)  .bulb-glass, .bulb-node:nth-child(7)  .bulb-glass::after { transition-delay: 210ms; }
-    .bulb-node:nth-child(8)  .bulb-glass, .bulb-node:nth-child(8)  .bulb-glass::after { transition-delay: 245ms; }
-    .bulb-node:nth-child(9)  .bulb-glass, .bulb-node:nth-child(9)  .bulb-glass::after { transition-delay: 280ms; }
-    .bulb-node:nth-child(10) .bulb-glass, .bulb-node:nth-child(10) .bulb-glass::after { transition-delay: 315ms; }
-    .bulb-node:nth-child(11) .bulb-glass, .bulb-node:nth-child(11) .bulb-glass::after { transition-delay: 350ms; }
-
-    /* GARLAND 1 LIT: Phone Valid -> Gold & Frost Starlight */
-    body:has(#phone:valid) .light-string--phone .bulb-node:nth-child(odd) .bulb-glass,
-    body:has(#login-success:target) .light-string--phone .bulb-node:nth-child(odd) .bulb-glass {
-      background: radial-gradient(circle at 40% 35%, #FFF9E4 0%, var(--gold-bright) 44%, var(--gold) 100%);
-      border-color: #FFE79B;
-      box-shadow:
-        0 0 12px rgba(224, 165, 38, 0.95),
-        0 0 26px rgba(224, 165, 38, 0.65),
-        0 8px 28px rgba(245, 199, 86, 0.45);
-      transform: scale(1.08);
-      animation: bulb-breathe 2.4s ease-in-out infinite;
-    }
-
-    body:has(#phone:valid) .light-string--phone .bulb-node:nth-child(odd) .bulb-glass::before,
-    body:has(#login-success:target) .light-string--phone .bulb-node:nth-child(odd) .bulb-glass::before {
-      background: radial-gradient(circle, rgba(224, 165, 38, 0.46) 0%, transparent 72%);
-      opacity: 1;
-    }
-
-    body:has(#phone:valid) .light-string--phone .bulb-node:nth-child(even) .bulb-glass,
-    body:has(#login-success:target) .light-string--phone .bulb-node:nth-child(even) .bulb-glass {
-      background: radial-gradient(circle at 40% 35%, #FFFFFF 0%, var(--frost) 48%, #BBD9FA 100%);
-      border-color: #FFFFFF;
-      box-shadow:
-        0 0 12px rgba(234, 244, 255, 0.95),
-        0 0 24px rgba(234, 244, 255, 0.6),
-        0 8px 24px rgba(234, 244, 255, 0.35);
-      transform: scale(1.05);
-      animation: bulb-breathe 2.4s 1.2s ease-in-out infinite;
-    }
-
-    body:has(#phone:valid) .light-string--phone .bulb-node:nth-child(even) .bulb-glass::before,
-    body:has(#login-success:target) .light-string--phone .bulb-node:nth-child(even) .bulb-glass::before {
-      background: radial-gradient(circle, rgba(234, 244, 255, 0.4) 0%, transparent 72%);
-      opacity: 1;
-    }
-
-    body:has(#phone:valid) .light-string--phone .bulb-glass::after,
-    body:has(#login-success:target) .light-string--phone .bulb-glass::after {
-      border-color: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 0 5px #FFFFFF;
-    }
-
-    /* GARLAND 2 LIT: Password Valid -> Berry & Gold Glow */
-    body:has(#password:valid) .light-string--password .bulb-node:nth-child(odd) .bulb-glass,
-    body:has(#login-success:target) .light-string--password .bulb-node:nth-child(odd) .bulb-glass {
-      background: radial-gradient(circle at 40% 35%, #FFDCE8 0%, var(--berry-bright) 48%, var(--berry) 100%);
-      border-color: #FF8FB8;
-      box-shadow:
-        0 0 12px rgba(200, 43, 101, 0.95),
-        0 0 26px rgba(155, 27, 75, 0.8),
-        0 8px 28px rgba(200, 43, 101, 0.45);
-      transform: scale(1.08);
-      animation: bulb-breathe 2.1s ease-in-out infinite;
-    }
-
-    body:has(#password:valid) .light-string--password .bulb-node:nth-child(odd) .bulb-glass::before,
-    body:has(#login-success:target) .light-string--password .bulb-node:nth-child(odd) .bulb-glass::before {
-      background: radial-gradient(circle, rgba(200, 43, 101, 0.5) 0%, transparent 72%);
-      opacity: 1;
-    }
-
-    body:has(#password:valid) .light-string--password .bulb-node:nth-child(even) .bulb-glass,
-    body:has(#login-success:target) .light-string--password .bulb-node:nth-child(even) .bulb-glass {
-      background: radial-gradient(circle at 40% 35%, #FFF9E4 0%, var(--gold-bright) 45%, var(--gold) 100%);
-      border-color: #FFE79B;
-      box-shadow:
-        0 0 12px rgba(224, 165, 38, 0.95),
-        0 0 24px rgba(224, 165, 38, 0.65),
-        0 8px 26px rgba(245, 199, 86, 0.45);
-      transform: scale(1.05);
-      animation: bulb-breathe 2.1s 1.05s ease-in-out infinite;
-    }
-
-    body:has(#password:valid) .light-string--password .bulb-node:nth-child(even) .bulb-glass::before,
-    body:has(#login-success:target) .light-string--password .bulb-node:nth-child(even) .bulb-glass::before {
-      background: radial-gradient(circle, rgba(224, 165, 38, 0.44) 0%, transparent 72%);
-      opacity: 1;
-    }
-
-    body:has(#password:valid) .light-string--password .bulb-glass::after,
-    body:has(#login-success:target) .light-string--password .bulb-glass::after {
-      border-color: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 0 5px #FFFFFF;
-    }
-
-    /* Editorial Copy Centered Above Horizon */
-    .festive-editorial {
-      position: relative;
-      z-index: 3;
-      padding: 18px 46px 6px;
-      max-width: 580px;
-    }
-
-    .festive-headline {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 2.9vw, 2.7rem);
-      font-weight: 700;
-      line-height: 1.14;
-      letter-spacing: -0.015em;
-      color: var(--frost-bright);
-      text-wrap: balance;
-      margin-bottom: 12px;
-    }
-
-    .festive-sub {
-      font-size: 0.96rem;
-      color: var(--frost-soft);
-      max-width: 46ch;
-      text-wrap: pretty;
-    }
-
-    .garland-legend {
+    .hero-copy {
       margin-top: 16px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: rgba(234, 244, 255, 0.68);
     }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: color 0.3s ease;
+    .hero-copy h2 {
+      font-size: 24px;
+      letter-spacing: -0.01em;
     }
 
-    .legend-lamp {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(234, 244, 255, 0.24);
-      border: 1px solid rgba(234, 244, 255, 0.35);
-      transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-
-    body:has(#phone:valid) .legend-item--phone,
-    body:has(#login-success:target) .legend-item--phone {
-      color: var(--gold-bright);
-    }
-
-    body:has(#phone:valid) .legend-item--phone .legend-lamp,
-    body:has(#login-success:target) .legend-item--phone .legend-lamp {
-      background: var(--gold-bright);
-      border-color: #FFF4CC;
-      box-shadow: 0 0 10px var(--gold);
-    }
-
-    body:has(#password:valid) .legend-item--password,
-    body:has(#login-success:target) .legend-item--password {
-      color: var(--frost-bright);
-    }
-
-    body:has(#password:valid) .legend-item--password .legend-lamp,
-    body:has(#login-success:target) .legend-item--password .legend-lamp {
-      background: var(--berry-bright);
-      border-color: #FFB3CE;
-      box-shadow: 0 0 10px var(--berry-bright);
-    }
-
-    /* Full-Bleed Snowy Campus Horizon Illustration (No inner card border!) */
-    .campus-horizon {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      margin-top: auto;
-    }
-
-    .campus-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .svg-sleigh {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: sleigh-glide 4.8s ease-in-out infinite;
-    }
-
-    .svg-trail {
-      animation: trail-flow 2.5s linear infinite;
-    }
-
-    .svg-star-a {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: star-twinkle 3.2s ease-in-out infinite;
-    }
-
-    .svg-star-b {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: star-twinkle 2.6s -1.1s ease-in-out infinite;
-    }
-
-    .campus-window {
-      transition: fill 0.5s ease, filter 0.5s ease;
-    }
-
-    body:has(#phone:valid):has(#password:valid) .campus-window,
-    body:has(#login-success:target) .campus-window {
-      fill: #FFF1B8;
-      filter: drop-shadow(0 0 7px rgba(224, 165, 38, 0.95));
-    }
-
-    .north-star {
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: transform 0.6s var(--ease-out), filter 0.6s ease;
-    }
-
-    body:has(#phone:valid):has(#password:valid) .north-star,
-    body:has(#login-success:target) .north-star {
-      transform: scale(1.14) rotate(12deg);
-      filter: drop-shadow(0 0 12px rgba(245, 199, 86, 0.95));
-    }
-
-    .campus-door-glow {
-      transition: stroke 0.5s ease, fill 0.5s ease;
-    }
-
-    body:has(#phone:valid):has(#password:valid) .campus-door-glow,
-    body:has(#login-success:target) .campus-door-glow {
-      stroke: #FFE79B;
-      fill: rgba(224, 165, 38, 0.24);
-    }
-
-    .horizon-footer {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 4;
-      padding: 12px 46px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--midnight);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .method-caption strong {
-      font-weight: 800;
-    }
-
-    .snow-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(11, 29, 58, 0.9);
-      color: var(--frost);
-      font-size: 0.72rem;
-      font-weight: 600;
-      border: 1px solid rgba(224, 165, 38, 0.38);
-    }
-
-    .snow-status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--frost);
-      box-shadow: 0 0 6px var(--frost);
-    }
-
-    .snow-status-paused {
+    .scene {
       display: none;
     }
 
-    body:has(input:focus) .snow-status-active {
-      display: none;
+    .form-panel {
+      align-items: flex-start;
+      padding: 46px 14px 34px;
     }
 
-    body:has(input:focus) .snow-status-paused {
-      display: inline;
-      color: var(--gold-bright);
-    }
-
-    body:has(input:focus) .snow-status-dot {
-      background: var(--gold);
-      box-shadow: none;
-    }
-
-    /* ==========================================================================
-       RIGHT PANEL (Desktop) / BOTTOM (Mobile): Pure Frost Editorial Login
-       ========================================================================== */
-    .login-panel {
-      position: relative;
-      background:
-        radial-gradient(circle at 86% 12%, rgba(224, 165, 38, 0.1) 0%, transparent 38%),
-        radial-gradient(circle at 14% 88%, rgba(155, 27, 75, 0.06) 0%, transparent 40%),
-        linear-gradient(170deg, var(--frost-bright) 0%, var(--frost) 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 44px;
-    }
-
-    .login-wrap {
-      position: relative;
-      z-index: 2;
+    .card {
       width: 100%;
-      max-width: 416px;
+      max-width: 100%;
+      padding: 38px 18px 24px;
+      border-radius: 24px;
     }
 
-    .login-header {
-      margin-bottom: 28px;
+    .crest-badge {
+      width: 62px;
+      height: 62px;
+      margin: -72px 0 14px;
     }
 
-    .login-title {
-      font-family: var(--font-serif);
-      font-size: 2.05rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--midnight);
-      line-height: 1.18;
-      text-wrap: balance;
-      margin-bottom: 8px;
+    .card-snow-left { width: 76px; right: 98px; }
+    .card-snow-right { width: 72px; right: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snow, .snow::before, .snow::after,
+    .spin, .hanger, .slide-item, .slide-icon, .dot-pip, .lights use {
+      animation: none !important;
     }
-
-    .login-subtitle {
-      font-size: 0.96rem;
-      color: rgba(11, 29, 58, 0.72);
-      text-wrap: pretty;
+    .slide-item:first-child,
+    .slide-icon:first-child {
+      opacity: 1 !important;
+      transform: none !important;
     }
-
-    .login-form {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .field-label-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .field-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--midnight);
-    }
-
-    .field-hint {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: rgba(11, 29, 58, 0.54);
-      transition: color 0.25s ease;
-    }
-
-    .field-hint-ok {
-      display: none;
-    }
-
-    .field-group:has(input:valid) .field-hint-idle {
-      display: none;
-    }
-
-    .field-group:has(input:valid) .field-hint-ok {
-      display: inline;
-      color: #9A6B0A;
-    }
-
-    .input-shell {
-      display: flex;
-      align-items: center;
-      width: 100%;
-      height: 52px;
-      border-radius: 13px;
-      background: #FFFFFF;
-      border: 1.75px solid rgba(11, 29, 58, 0.22);
-      padding: 0 14px;
-      gap: 10px;
-      box-shadow: 0 2px 6px rgba(11, 29, 58, 0.04);
-      transition:
-        border-color 0.25s ease,
-        box-shadow 0.25s ease,
-        background-color 0.25s ease,
-        transform 0.2s var(--ease-out);
-    }
-
-    .input-shell:focus-within {
-      border-color: var(--midnight);
-      box-shadow: 0 0 0 4px rgba(11, 29, 58, 0.12);
-      transform: translateY(-1px);
-    }
-
-    .input-shell:has(input:valid) {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(224, 165, 38, 0.22);
-    }
-
-    .input-shell:has(#phone:not(:placeholder-shown):invalid) {
-      border-color: var(--berry);
-      background: #FFF9FB;
-      box-shadow: 0 0 0 3px rgba(155, 27, 75, 0.15);
-    }
-
-    .prefix-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding-right: 11px;
-      border-right: 1.5px solid rgba(11, 29, 58, 0.16);
-      color: var(--midnight);
-      font-weight: 700;
-      font-size: 0.96rem;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-      user-select: none;
-    }
-
-    .prefix-badge svg {
-      width: 18px;
-      height: 18px;
-      color: var(--berry);
-    }
-
-    .field-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(11, 29, 58, 0.56);
-      flex-shrink: 0;
-      transition: color 0.25s ease;
-    }
-
-    .input-shell:focus-within .field-icon {
-      color: var(--midnight);
-    }
-
-    .field-icon svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .input-control {
-      width: 100%;
-      min-width: 0;
-      height: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--midnight);
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .input-control::placeholder {
-      color: rgba(11, 29, 58, 0.44);
-      font-weight: 400;
-    }
-
-    .valid-check {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(224, 165, 38, 0.2);
-      color: #9A6B0A;
-      opacity: 0;
-      transform: scale(0.65);
-      transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
-      flex-shrink: 0;
-    }
-
-    .valid-check svg {
-      width: 13px;
-      height: 13px;
-    }
-
-    .valid-check path {
-      stroke-dasharray: 24;
-      stroke-dashoffset: 24;
-      transition: stroke-dashoffset 0.36s 0.08s var(--ease-out);
-    }
-
-    .input-shell:has(input:valid) .valid-check {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .input-shell:has(input:valid) .valid-check path {
-      stroke-dashoffset: 0;
-    }
-
-    /* ==========================================================================
-       Phone Error Message (Compulsory Requirement #6)
-       Hidden before typing (:placeholder-shown).
-       Shown below the field for a wrong phone number.
-       ========================================================================== */
-    .phone-error {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 1.3rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--berry);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-4px);
-      transition: opacity 0.2s ease, transform 0.25s var(--ease-out), visibility 0.2s ease;
-    }
-
-    .phone-error svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    .field-group--phone:has(#phone:not(:placeholder-shown):invalid) .phone-error {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      animation: error-nudge 0.3s ease-out;
-    }
-
-    .form-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: -4px;
-    }
-
-    .readiness-text {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: rgba(11, 29, 58, 0.58);
-    }
-
-    .readiness-ready {
-      display: none;
-      color: var(--berry);
-    }
-
-    .login-form:valid .readiness-pending {
-      display: none;
-    }
-
-    .login-form:valid .readiness-ready {
-      display: inline;
-    }
-
-    .forgot-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      padding: 4px 2px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--midnight);
-      text-decoration: none;
-      border-bottom: 1.5px solid rgba(11, 29, 58, 0.24);
-      touch-action: manipulation;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .forgot-link:hover {
-      color: var(--berry);
-      border-bottom-color: var(--berry);
-    }
-
-    .forgot-link:focus-visible {
-      outline: 2px solid var(--berry);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-
-    /* ==========================================================================
-       Login Button (Compulsory Requirement #5)
-       Looks disabled until BOTH phone and password are valid.
-       Native HTML constraint validation prevents invalid submission.
-       ========================================================================== */
-    .login-btn {
-      position: relative;
-      overflow: hidden;
-      margin-top: 4px;
-      width: 100%;
-      height: 54px;
-      border-radius: 13px;
-      border: 1.5px solid rgba(11, 29, 58, 0.14);
-      background: rgba(11, 29, 58, 0.1);
-      color: rgba(11, 29, 58, 0.44);
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.015em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: not-allowed;
-      touch-action: manipulation;
-      transition:
-        background 0.4s ease,
-        color 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.4s ease,
-        transform 0.25s var(--ease-out);
-    }
-
-    .login-btn::after {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
-      transform: translateX(-140%) skewX(-22deg);
-      pointer-events: none;
-    }
-
-    .login-form:valid .login-btn {
-      cursor: pointer;
-      color: var(--frost-bright);
-      border-color: var(--gold);
-      background: linear-gradient(135deg, var(--berry) 0%, var(--berry-deep) 68%, var(--midnight) 100%);
-      box-shadow:
-        0 12px 28px rgba(155, 27, 75, 0.32),
-        0 0 0 2px rgba(224, 165, 38, 0.3);
-    }
-
-    .login-form:valid .login-btn::after {
-      animation: btn-sheen 4.4s ease-in-out infinite;
-    }
-
-    .login-form:valid .login-btn:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 16px 34px rgba(155, 27, 75, 0.38),
-        0 0 0 3px rgba(224, 165, 38, 0.5);
-    }
-
-    .login-form:valid .login-btn:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
-    }
-
-    .login-form:valid .login-btn:active {
-      transform: translateY(0);
-    }
-
-    .login-footnote {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(11, 29, 58, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: rgba(11, 29, 58, 0.62);
-    }
-
-    /* ==========================================================================
-       Pure-CSS :target Dialogs
-       ========================================================================== */
-    .css-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: rgba(7, 20, 41, 0.74);
-      backdrop-filter: blur(6px);
-      overscroll-behavior: contain;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-    }
-
-    .css-modal:target {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .css-modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--frost-bright);
-      color: var(--midnight);
-      border: 2px solid var(--gold);
-      border-radius: 20px;
-      padding: 26px 24px 22px;
-      box-shadow: 0 24px 60px rgba(4, 12, 26, 0.48);
-      text-align: center;
-      transform: scale(0.94) translateY(8px);
-      transition: transform 0.32s var(--ease-out);
-    }
-
-    .css-modal:target .css-modal-card {
-      transform: scale(1) translateY(0);
-    }
-
-    .modal-badge {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: var(--midnight);
-      color: var(--gold-bright);
-      border: 2px solid var(--gold);
-      display: grid;
-      place-items: center;
-    }
-
-    .modal-badge--berry {
-      background: var(--berry);
-      color: var(--frost-bright);
-    }
-
-    .modal-badge svg {
-      width: 24px;
-      height: 24px;
-    }
-
-    .css-modal-card h2 {
-      font-family: var(--font-serif);
-      font-size: 1.32rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      text-wrap: balance;
-    }
-
-    .css-modal-card p {
-      font-size: 0.92rem;
-      color: rgba(11, 29, 58, 0.78);
-      margin-bottom: 18px;
-      text-wrap: pretty;
-    }
-
-    .modal-close-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 10px 24px;
-      border-radius: 12px;
-      background: var(--midnight);
-      color: var(--frost);
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1.5px solid var(--gold);
-      touch-action: manipulation;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .modal-close-btn:hover {
-      background: var(--berry);
-      transform: translateY(-1px);
-    }
-
-    .modal-close-btn:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
-    }
-
-    /* Respect reduced-motion on non-compulsory decorative loops while keeping required snowfall */
-    @media (prefers-reduced-motion: reduce) {
-      .svg-sleigh,
-      .svg-trail,
-      .svg-star-a,
-      .svg-star-b,
-      .login-btn::after {
-        animation: none;
-      }
-    }
-
-    /* ==========================================================================
-       Responsive Mobile Layout (375px & below 900px)
-       Festive panel becomes a jewel-like header ABOVE the login form.
-       ========================================================================== */
-    @media (max-width: 900px) {
-      .portal-shell {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-      }
-
-      .festive-panel {
-        border-right: none;
-        border-bottom: 3px solid var(--gold);
-        padding-bottom: 12px;
-      }
-
-      .festive-header {
-        padding: 14px 16px 4px;
-      }
-
-      .brand-wordmark {
-        font-size: 1.06rem;
-      }
-
-      .brand-sub {
-        font-size: 0.52rem;
-        letter-spacing: 0.14em;
-      }
-
-      .season-mark {
-        font-size: 0.82rem;
-      }
-
-      .garland-stage {
-        padding: 4px 0 2px;
-      }
-
-      .light-wire {
-        height: 18px;
-      }
-
-      .bulbs-row {
-        margin-top: -13px;
-        padding: 0 10px;
-        grid-template-columns: repeat(9, 1fr);
-      }
-
-      /* Keep 9 crisp bulbs on mobile */
-      .bulb-node:nth-child(10),
-      .bulb-node:nth-child(11) {
-        display: none;
-      }
-
-      .bulb-node:nth-child(1),
-      .bulb-node:nth-child(9) { transform: translateY(-2px); }
-      .bulb-node:nth-child(2),
-      .bulb-node:nth-child(8) { transform: translateY(2px); }
-      .bulb-node:nth-child(3),
-      .bulb-node:nth-child(7) { transform: translateY(5px); }
-      .bulb-node:nth-child(4),
-      .bulb-node:nth-child(6) { transform: translateY(7px); }
-      .bulb-node:nth-child(5) { transform: translateY(8px); }
-
-      .bulb-glass {
-        width: 11px;
-        height: 15px;
-      }
-
-      .festive-editorial,
-      .campus-horizon {
-        display: none;
-      }
-
-      .login-panel {
-        padding: 24px 18px 28px;
-        justify-content: flex-start;
-      }
-
-      .login-header {
-        margin-bottom: 20px;
-      }
-
-      .login-title {
-        font-size: 1.66rem;
-      }
-
-      .login-subtitle {
-        font-size: 0.9rem;
-      }
-
-      .login-form {
-        gap: 14px;
-      }
-
-      .input-shell {
-        height: 48px;
-      }
-
-      .login-btn {
-        height: 50px;
-      }
-
-      .login-footnote {
-        margin-top: 18px;
-        padding-top: 14px;
-        font-size: 0.74rem;
-      }
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#login-form">Skip to login form</a>
 
-  <!-- Pure CSS Snowfall Layer (pauses when any input field has focus) -->
-  <div class="snow-stage" aria-hidden="true">
-    <span class="snowflake sf-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg></span>
-    <span class="snowflake snowflake--dot sf-2"></span>
-    <span class="snowflake sf-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M10 4l2 2 2-2M10 20l2-2 2 2"/></svg></span>
-    <span class="snowflake snowflake--bokeh sf-4"></span>
-    <span class="snowflake sf-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></span>
-    <span class="snowflake snowflake--dot sf-6"></span>
-    <span class="snowflake sf-7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></svg></span>
-    <span class="snowflake snowflake--dot sf-8"></span>
-    <span class="snowflake sf-9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg></span>
-    <span class="snowflake snowflake--dot sf-10"></span>
-    <span class="snowflake sf-11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 4.5L12 7l2.5-2.5"/></svg></span>
-    <span class="snowflake snowflake--dot sf-12"></span>
-    <span class="snowflake sf-13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></span>
-    <span class="snowflake snowflake--bokeh sf-14"></span>
-    <span class="snowflake sf-15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></svg></span>
-    <span class="snowflake snowflake--dot sf-16"></span>
-    <span class="snowflake sf-17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg></span>
-    <span class="snowflake snowflake--dot sf-18"></span>
-    <span class="snowflake sf-19"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></svg></span>
-    <span class="snowflake snowflake--dot sf-20"></span>
-    <span class="snowflake snowflake--dot sf-21"></span>
-    <span class="snowflake sf-22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20"/></svg></span>
-    <span class="snowflake snowflake--dot sf-23"></span>
-    <span class="snowflake snowflake--bokeh sf-24"></span>
-  </div>
+<!-- Shared SVG Sprite Symbols (Pure Inline Vector, Zero Images) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Festive Bulb -->
+    <g id="bulb">
+      <rect x="-4.5" y="12" width="9" height="8" rx="1.5" fill="#8a6a1c"/>
+      <ellipse cy="29" rx="7.4" ry="10" fill="currentColor"/>
+      <ellipse cx="-2.4" cy="25.5" rx="1.8" ry="3.4" fill="#FFFFFF" opacity="0.52"/>
+    </g>
 
-  <main class="portal-shell">
-    <!-- ======================================================================
-         LEFT (Desktop) / HEADER (Mobile): Midnight Winter Sky & Twin Garlands
-         ====================================================================== -->
-    <section class="festive-panel" aria-label="Brocamp Christmas Showcase">
-      <header class="festive-header">
-        <div class="brand-logo" translate="no">
-          <div class="brand-wordmark">
-            <span class="brand-bro">BRO</span><span class="brand-totype">TOTYPE</span>
-          </div>
-          <span class="brand-sub">Brother You Never Had</span>
+    <!-- 3D Spinning Evergreen Christmas Tree (Pine Green foliage accent + Frost snow caps + Gold & Berry ornaments) -->
+    <g id="tree-plane">
+      <rect x="148" y="300" width="24" height="40" rx="4" fill="#9B1B4B"/>
+      <polygon points="160,160 58,305 262,305" fill="#146B3A"/>
+      <polygon points="160,160 262,305 160,305" fill="#0B1D3A" opacity="0.28"/>
+      <path d="M58 305 Q110 295 160 305 Q210 295 262 305 L248 286 Q205 296 160 288 Q115 296 72 286 Z" fill="#EAF4FF" opacity="0.88"/>
+      <polygon points="160,100 78,226 242,226" fill="#187B44"/>
+      <polygon points="160,100 242,226 160,226" fill="#0B1D3A" opacity="0.26"/>
+      <path d="M78 226 Q120 218 160 226 Q200 218 242 226 L230 209 Q195 218 160 211 Q125 218 90 209 Z" fill="#EAF4FF" opacity="0.9"/>
+      <polygon points="160,50 100,150 220,150" fill="#1F8A4C"/>
+      <polygon points="160,50 220,150 160,150" fill="#0B1D3A" opacity="0.24"/>
+      <path d="M100 150 Q130 142 160 150 Q190 142 220 150 L210 135 Q185 143 160 137 Q135 143 110 135 Z" fill="#EAF4FF" opacity="0.92"/>
+      <g fill="none" stroke="#E0A526" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 7">
+        <path d="M120 124 Q160 142 200 124"/>
+        <path d="M102 194 Q160 220 218 194"/>
+        <path d="M78 266 Q160 296 242 266"/>
+      </g>
+      <circle cx="132" cy="130" r="6" fill="#9B1B4B" stroke="#EAF4FF" stroke-width="1"/>
+      <circle cx="188" cy="132" r="6" fill="#E0A526"/>
+      <circle cx="160" cy="184" r="7" fill="#9B1B4B" stroke="#EAF4FF" stroke-width="1"/>
+      <circle cx="112" cy="204" r="6" fill="#E0A526"/>
+      <circle cx="208" cy="206" r="6" fill="#EAF4FF"/>
+      <circle cx="95"  cy="274" r="7" fill="#9B1B4B" stroke="#EAF4FF" stroke-width="1"/>
+      <circle cx="160" cy="260" r="7" fill="#E0A526"/>
+      <circle cx="226" cy="276" r="7" fill="#9B1B4B" stroke="#EAF4FF" stroke-width="1"/>
+      <polygon points="160,12 165.3,26.7 180.9,27.2 168.6,36.8 172.9,51.8 160,43 147.1,51.8 151.4,36.8 139.1,27.2 154.7,26.7" fill="#E0A526" stroke="#EAF4FF" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="snow" aria-hidden="true"></div>
+
+<main class="page">
+
+  <!-- ===================================================
+       LEFT PANEL: FESTIVE BROCAMP EXPERIENCE
+  ==================================================== -->
+  <aside class="festive-panel">
+    <div class="panel-lens" aria-hidden="true"></div>
+    <div class="ambient-unlock" aria-hidden="true"></div>
+
+    <!-- Original portal inspired dashed corner ribbon loop -->
+    <svg class="corner-loop" viewBox="0 0 90 160" aria-hidden="true">
+      <path d="M88 8 C34 12, 26 68, 58 76 C78 81, 76 46, 54 50 C26 56, 32 122, 86 146"
+            fill="none" stroke="#EAF4FF" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Two Compulsory Festive Bulb Strings -->
+    <svg class="lights" viewBox="0 0 600 94" aria-hidden="true">
+      <g class="l1">
+        <path class="wire" d="M0 6 Q75 40 150 6 Q225 40 300 6 Q375 40 450 6 Q525 40 600 6"/>
+        <use href="#bulb" x="37.5"  y="6.75"/><use href="#bulb" x="112.5" y="6.75"/>
+        <use href="#bulb" x="187.5" y="6.75"/><use href="#bulb" x="262.5" y="6.75"/>
+        <use href="#bulb" x="337.5" y="6.75"/><use href="#bulb" x="412.5" y="6.75"/>
+        <use href="#bulb" x="487.5" y="6.75"/><use href="#bulb" x="562.5" y="6.75"/>
+      </g>
+      <g class="l2" transform="translate(0 44)">
+        <path class="wire" d="M0 6 Q75 40 150 6 Q225 40 300 6 Q375 40 450 6 Q525 40 600 6"/>
+        <use href="#bulb" x="37.5"  y="6.75"/><use href="#bulb" x="112.5" y="6.75"/>
+        <use href="#bulb" x="187.5" y="6.75"/><use href="#bulb" x="262.5" y="6.75"/>
+        <use href="#bulb" x="337.5" y="6.75"/><use href="#bulb" x="412.5" y="6.75"/>
+        <use href="#bulb" x="487.5" y="6.75"/><use href="#bulb" x="562.5" y="6.75"/>
+      </g>
+    </svg>
+
+    <!-- Hanging Tech Badges (Festive Inline SVG Tribute to React/Flutter/JS) -->
+    <div class="hanging-rack" aria-hidden="true">
+      <div class="hanger h1">
+        <div class="h-cord"></div>
+        <div class="h-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="2.2" fill="#E0A526"/>
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" fill="none" stroke="#EAF4FF" stroke-width="1.3"/>
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" fill="none" stroke="#EAF4FF" stroke-width="1.3" transform="rotate(60 12 12)"/>
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" fill="none" stroke="#EAF4FF" stroke-width="1.3" transform="rotate(120 12 12)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hanger h2">
+        <div class="h-cord"></div>
+        <div class="h-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24">
+            <polygon points="14,3 5,12 8,15 20,3" fill="#EAF4FF"/>
+            <polygon points="14,11 9,16 14,21 20,21 14.5,15.5 19,11" fill="#E0A526"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hanger h3">
+        <div class="h-cord"></div>
+        <div class="h-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="#E0A526"/>
+            <text x="12" y="16.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="900" fill="#0B1D3A">JS</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Left Authentic Brototype SVG Lockup + Live Chips -->
+    <header class="panel-top">
+      <div class="brand-lockup">
+        <svg viewBox="0 0 236 66" role="img" aria-label="Brototype — Brother You Never Had">
+          <!-- Crisp Santa Hat sitting atop BRO box -->
+          <g transform="translate(-2 -1)">
+            <path d="M9 17 C11 5, 24 1, 37 5 C33 10, 35 14, 38 17 Z" fill="#9B1B4B"/>
+            <rect x="6" y="15" width="35" height="6.5" rx="3.25" fill="#EAF4FF"/>
+            <circle cx="38" cy="5.5" r="3.6" fill="#EAF4FF" stroke="#E0A526" stroke-width="1"/>
+          </g>
+          <rect x="10" y="19" width="70" height="27" rx="2.5" fill="none" stroke="#EAF4FF" stroke-width="2.4"/>
+          <text x="45" y="39.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="21.5" font-weight="800" letter-spacing="1.2" fill="#EAF4FF">BRO</text>
+          <text x="86" y="40.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23.5" font-weight="800" letter-spacing="1.1" fill="#EAF4FF">TOTYPE</text>
+          <text x="10" y="59" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="10.2" font-weight="500" letter-spacing="2.8" fill="#EAF4FF" opacity="0.88">BROTHER YOU NEVER HAD</text>
+        </svg>
+      </div>
+    </header>
+
+    <div class="hero-copy">
+      <div class="season-tag">
+        <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="#E0A526"/>
+        </svg>
+        Career-Focused
+      </div>
+      <h2>Learning<span>Benefits.</span></h2>
+    </div>
+
+    <!-- 3D Rotating Tree + Original Stacked Benefits Carousel -->
+    <div class="scene" aria-hidden="true">
+      <div class="tree-aura"></div>
+      <div class="hill-back"></div>
+      <div class="hill-front"></div>
+
+      <div class="stage">
+        <div class="spin">
+          <svg viewBox="0 0 320 345"><use href="#tree-plane"/></svg>
+          <svg viewBox="0 0 320 345"><use href="#tree-plane"/></svg>
+          <svg viewBox="0 0 320 345"><use href="#tree-plane"/></svg>
+          <svg viewBox="0 0 320 345"><use href="#tree-plane"/></svg>
+        </div>
+      </div>
+
+      <!-- Pure-CSS 3-Slide Original Benefit Carousel -->
+      <div class="benefit-stack">
+        <div class="benefit-visual-card">
+          <!-- Snow mound tucked on card corner -->
+          <svg class="mini-snow-cap" viewBox="0 0 80 18">
+            <path d="M2 16 Q16 2 34 10 Q52 1 76 16 Z" fill="#EAF4FF"/>
+          </svg>
+          <!-- Corner stars matching live portal -->
+          <svg class="spark-gold" viewBox="0 0 24 24">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5Z" fill="#E0A526"/>
+          </svg>
+          <svg class="spark-berry" viewBox="0 0 24 24">
+            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8Z" fill="#9B1B4B"/>
+          </svg>
+
+          <!-- Slide Icon 1: BRO Checklist + Loupe -->
+          <svg class="slide-icon" width="76" height="76" viewBox="0 0 80 80">
+            <rect x="14" y="16" width="38" height="48" rx="6" fill="#EAF4FF" stroke="#0B1D3A" stroke-width="2"/>
+            <path d="M25 16 V12 H41 V16" fill="none" stroke="#E0A526" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 30 H44 M22 40 H38 M22 50 H34" stroke="#0B1D3A" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="52" cy="50" r="13" fill="#FFFFFF" stroke="#9B1B4B" stroke-width="3"/>
+            <path d="M62 59 L70 67" stroke="#E0A526" stroke-width="4" stroke-linecap="round"/>
+            <path d="M47 50 L50.5 53.5 L57 46.5" fill="none" stroke="#E0A526" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <!-- Slide Icon 2: Communication & Soft Skills -->
+          <svg class="slide-icon" width="76" height="76" viewBox="0 0 80 80">
+            <rect x="12" y="18" width="40" height="28" rx="10" fill="#EAF4FF" stroke="#0B1D3A" stroke-width="2"/>
+            <path d="M20 46 L16 55 L29 46" fill="#EAF4FF" stroke="#0B1D3A" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="25" cy="32" r="2.6" fill="#9B1B4B"/><circle cx="32" cy="32" r="2.6" fill="#E0A526"/><circle cx="39" cy="32" r="2.6" fill="#0B1D3A"/>
+            <rect x="34" y="38" width="34" height="24" rx="9" fill="#9B1B4B"/>
+            <path d="M44 50 H58" stroke="#EAF4FF" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Slide Icon 3: Module-Wise Expert Exam -->
+          <svg class="slide-icon" width="76" height="76" viewBox="0 0 80 80">
+            <polygon points="40,14 66,26 40,38 14,26" fill="#0B1D3A"/>
+            <path d="M24 33 V48 C24 54, 56 54, 56 48 V33" fill="#EAF4FF" stroke="#0B1D3A" stroke-width="2"/>
+            <path d="M62 28 V47" stroke="#E0A526" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="62" cy="50" r="4" fill="#9B1B4B"/>
+            <path d="M35 26 L40 28 L47 22" fill="none" stroke="#E0A526" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
         </div>
 
-        <span class="season-mark">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 1.5L14.6 9.4L22.5 12L14.6 14.6L12 22.5L9.4 14.6L1.5 12L9.4 9.4L12 1.5Z"/>
+        <div class="benefit-text-card">
+          <div class="slide-viewport">
+            <div class="slide-item">
+              <strong>BRO Learning Method</strong>
+              <p>Brototype Research &amp; Outcome Oriented Learning Method</p>
+            </div>
+            <div class="slide-item">
+              <strong>Communication &amp; Soft Skills</strong>
+              <p>Daily 1-hour sessions to build effective English &amp; workplace skills.</p>
+            </div>
+            <div class="slide-item">
+              <strong>Module-Wise Expert Exam</strong>
+              <p>Evaluations by industry experts with over 3 years of experience.</p>
+            </div>
+          </div>
+          <div class="slide-dots">
+            <span class="dot-pip"></span>
+            <span class="dot-pip"></span>
+            <span class="dot-pip"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================
+       RIGHT PANEL: LOGIN CARD (FROST + SNOW CAPS)
+  ==================================================== -->
+  <section class="form-panel">
+    <form class="card" action="#" method="get">
+
+      <!-- Snow drifts perched gently on top corners of the card (Concept 2 detail) -->
+      <svg class="card-snow-left" viewBox="0 0 120 26" aria-hidden="true">
+        <path d="M2 22 C16 4, 42 4, 58 14 C72 6, 98 8, 114 22 Z" fill="#EAF4FF" stroke="rgba(11,29,58,0.08)" stroke-width="1"/>
+      </svg>
+      <svg class="card-snow-right" viewBox="0 0 100 24" aria-hidden="true">
+        <path d="M4 20 C22 5, 52 5, 68 14 C80 9, 90 12, 97 20 Z" fill="#EAF4FF" stroke="rgba(11,29,58,0.08)" stroke-width="1"/>
+      </svg>
+
+      <!-- Santa Hat Crest Badge -->
+      <div class="crest-badge" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 64 64">
+          <path d="M12 46 C14 24, 28 10, 46 12 C44 20, 48 32, 54 46 Z" fill="#9B1B4B"/>
+          <rect x="8" y="42" width="48" height="13" rx="6.5" fill="#EAF4FF"/>
+          <circle cx="48" cy="11" r="6" fill="#EAF4FF" stroke="#E0A526" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <div class="card-head">
+        <h1>Welcome to Student Portal</h1>
+        <!-- Custom inline festive star accent (no emoji!) -->
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L14.5 9.2L22 12L14.5 14.8L12 22L9.5 14.8L2 12L9.5 9.2Z" fill="#E0A526"/>
+        </svg>
+      </div>
+      <p class="sub">Access your student portal with your account details.</p>
+
+      <!-- PHONE NUMBER FIELD -->
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <div class="inp">
+          <span class="pre" aria-label="India country code +91">
+            <span class="in-badge">IN</span>
+            <span>+91</span>
+            <!-- Exact MUI dropdown chevron path from live portal -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" opacity="0.7" aria-hidden="true">
+              <path d="M7 10l5 5 5-5z"/>
+            </svg>
+          </span>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            minlength="10"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            placeholder="10-digit number"
+            required
+            aria-describedby="phone-err"
+            title="Enter exactly 10 digits"
+          >
+          <span class="ok" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12">
+              <path d="M2 6.5 L4.6 9.1 L10 3.4" fill="none" stroke="#0B1D3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <div class="err" id="phone-err" role="alert">
+          <p>Santa can’t find that number</p>
+          <small>Enter exactly 10 digits with no spaces.</small>
+        </div>
+      </div>
+
+      <!-- PASSWORD FIELD -->
+      <div class="field">
+        <label for="pass">Password</label>
+        <div class="inp">
+          <input
+            id="pass"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="8"
+            placeholder="At least 8 characters"
+            required
+            aria-describedby="pass-help"
+          >
+          <span class="ok" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12">
+              <path d="M2 6.5 L4.6 9.1 L10 3.4" fill="none" stroke="#0B1D3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <p class="help" id="pass-help">Use 8 or more characters.</p>
+      </div>
+
+      <!-- FORGOT PASSWORD + AUTHENTIC PORTAL INFO TOOLTIP -->
+      <div class="row">
+        <a href="#forgot">Forgot password</a>
+        <div class="info-wrap">
+          <button type="button" class="info-trigger" aria-label="Password help information">i</button>
+          <div class="info-popover" role="tooltip">
+            If you are a new user you need to create the password for login.
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGIN BUTTON WITH SNOW CAP -->
+      <div class="btn-wrap">
+        <svg class="btn-snow-cap" viewBox="0 0 90 18" aria-hidden="true">
+          <path d="M3 16 C12 2, 34 2, 48 11 C62 4, 78 6, 86 16 Z" fill="#EAF4FF" stroke="rgba(11,29,58,0.12)" stroke-width="1"/>
+        </svg>
+        <button class="btn" type="submit">
+          <svg class="lock-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/>
+            <path d="M5 7 V5 a3 3 0 0 1 6 0 v2" fill="none" stroke="currentColor" stroke-width="1.6"/>
           </svg>
-          <span>Winter Campus</span>
+          <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12 H19"/>
+            <path d="M12 5 L19 12 L12 19"/>
+          </svg>
+          <span>Log in</span>
+        </button>
+      </div>
+
+      <p class="note">
+        <span class="n0">Light both strings of bulbs to unlock login.</span>
+        <span class="n1">Phone string lit. Enter 8+ password characters to light the second string.</span>
+        <span class="n2">Both festive strings lit — ready to enter Brocamp Campus.</span>
+      </p>
+
+      <footer class="card-foot">
+        <span>Merry Christmas · Brocamp</span>
+        <span class="snow-status">
+          <span class="active">Snowfall active</span>
+          <span class="paused">Snowfall paused</span>
         </span>
-      </header>
+      </footer>
+    </form>
+  </section>
 
-      <!-- Two Edge-to-Edge Strings of Festive Bulbs (Off initially; #1 lights on phone valid, #2 lights on password valid) -->
-      <div class="garland-stage" aria-hidden="true">
-        <div class="light-string light-string--phone">
-          <svg class="light-wire" viewBox="0 0 600 26" preserveAspectRatio="none">
-            <path class="light-wire-path" d="M0 3 Q300 28 600 3" fill="none" stroke="rgba(234,244,255,0.28)" stroke-width="2"/>
-          </svg>
-          <div class="bulbs-row">
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          </div>
-        </div>
+</main>
 
-        <div class="light-string light-string--password">
-          <svg class="light-wire" viewBox="0 0 600 26" preserveAspectRatio="none">
-            <path class="light-wire-path" d="M0 3 Q300 28 600 3" fill="none" stroke="rgba(234,244,255,0.24)" stroke-width="2"/>
-          </svg>
-          <div class="bulbs-row">
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-            <div class="bulb-node"><span class="bulb-socket"></span><span class="bulb-glass"></span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="festive-editorial">
-        <h2 class="festive-headline">A Winter Evening at Brocamp Campus</h2>
-        <p class="festive-sub">Your phone number ignites the first garland in starlight gold; your password lights the second in holiday berry.</p>
-
-        <div class="garland-legend" aria-live="polite">
-          <span class="legend-item legend-item--phone">
-            <span class="legend-lamp" aria-hidden="true"></span>
-            <span>Upper garland: Phone verified</span>
-          </span>
-          <span class="legend-item legend-item--password">
-            <span class="legend-lamp" aria-hidden="true"></span>
-            <span>Lower garland: Password verified</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- Full-Bleed Snowy Campus Horizon Illustration (Midnight, Frost, Gold, Berry only) -->
-      <div class="campus-horizon">
-        <svg class="campus-svg" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="snowRidge" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.96"/>
-              <stop offset="100%" stop-color="#D2E6FF"/>
-            </linearGradient>
-            <linearGradient id="snowFront" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F7FBFF"/>
-              <stop offset="100%" stop-color="#EAF4FF"/>
-            </linearGradient>
-            <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#EAF4FF" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-
-          <!-- Crescent Moon & Halo -->
-          <circle cx="620" cy="72" r="64" fill="url(#moonHalo)"/>
-          <path d="M628 38 A32 32 0 1 0 656 86 A25 25 0 1 1 628 38 Z" fill="#EAF4FF"/>
-
-          <!-- North Star & Twinkling Stars -->
-          <g class="north-star" fill="#E0A526">
-            <path d="M210 48 L214 61 L227 65 L214 69 L210 82 L206 69 L193 65 L206 61 Z"/>
-          </g>
-          <g fill="#E0A526">
-            <path class="svg-star-a" d="M104 88 L106 94 L112 96 L106 98 L104 104 L102 98 L96 96 L102 94 Z"/>
-            <path class="svg-star-b" d="M402 44 L404 50 L410 52 L404 54 L402 60 L400 54 L394 52 L400 50 Z"/>
-            <path class="svg-star-a" d="M512 92 L514 97 L519 99 L514 101 L512 106 L510 101 L505 99 L510 97 Z"/>
-          </g>
-          <g fill="#EAF4FF" opacity="0.62">
-            <circle cx="66" cy="54" r="1.6"/>
-            <circle cx="154" cy="126" r="1.5"/>
-            <circle cx="294" cy="78" r="1.8"/>
-            <circle cx="348" cy="36" r="1.3"/>
-            <circle cx="468" cy="72" r="1.6"/>
-            <circle cx="566" cy="40" r="1.5"/>
-            <circle cx="702" cy="108" r="1.8"/>
-          </g>
-
-          <!-- Sleigh & Dotted Gold Trail -->
-          <path class="svg-trail" d="M278 96 Q388 52 494 82" fill="none" stroke="#E0A526" stroke-width="1.6" stroke-dasharray="5 6" opacity="0.72"/>
-          <g transform="translate(490, 68)">
-            <g class="svg-sleigh">
-              <path d="M2 18 C11 18 20 15 27 9 L31 12 C24 21 11 22 0 21 Z" fill="#E0A526"/>
-              <path d="M6 15 L9 6 L21 6 L25 14 Z" fill="#9B1B4B" stroke="#E0A526" stroke-width="1.3"/>
-              <circle cx="15" cy="4.5" r="3" fill="#EAF4FF"/>
-            </g>
-          </g>
-
-          <!-- Distant Frosted Ridges -->
-          <path d="M0 242 L106 164 L208 222 L322 146 L434 218 L548 158 L664 216 L760 172 L760 320 L0 320 Z" fill="#10274B"/>
-          <path d="M322 146 L358 170 L338 175 L322 162 L304 174 L292 167 Z" fill="#EAF4FF" opacity="0.45"/>
-          <path d="M548 158 L578 177 L562 180 L548 171 L532 181 L520 173 Z" fill="#EAF4FF" opacity="0.4"/>
-
-          <!-- Stylized Frosted Winter Pines (Midnight & Frost only — zero green) -->
-          <g>
-            <polygon points="72,248 96,184 120,248" fill="#163361" stroke="#EAF4FF" stroke-opacity="0.32" stroke-width="1.2"/>
-            <polygon points="79,218 96,174 113,218" fill="#1C3E75" stroke="#EAF4FF" stroke-opacity="0.44" stroke-width="1.2"/>
-            <polygon points="96,174 88,193 104,193" fill="#EAF4FF" opacity="0.88"/>
-
-            <polygon points="642,250 668,178 694,250" fill="#163361" stroke="#EAF4FF" stroke-opacity="0.32" stroke-width="1.2"/>
-            <polygon points="649,218 668,166 687,218" fill="#1C3E75" stroke="#EAF4FF" stroke-opacity="0.44" stroke-width="1.2"/>
-            <polygon points="668,166 659,187 677,187" fill="#EAF4FF" opacity="0.88"/>
-          </g>
-
-          <!-- Central Brocamp Winter Campus Hall -->
-          <g transform="translate(184, 146)">
-            <rect x="0" y="38" width="392" height="82" rx="6" fill="#0B1D3A" stroke="#EAF4FF" stroke-opacity="0.35" stroke-width="1.5"/>
-            <polygon points="118,38 196,0 274,38" fill="#9B1B4B" stroke="#E0A526" stroke-width="2"/>
-            <rect x="130" y="38" width="132" height="82" fill="#132A4F" stroke="#EAF4FF" stroke-opacity="0.35" stroke-width="1.5"/>
-            <path d="M-4 40 Q56 32 120 40 L120 46 Q56 40 -4 46 Z" fill="#EAF4FF"/>
-            <path d="M272 40 Q332 32 396 40 L396 46 Q332 40 272 46 Z" fill="#EAF4FF"/>
-            <path d="M114 39 L196 -2 L278 39 L269 44 L196 7 L123 44 Z" fill="#EAF4FF"/>
-            <circle cx="196" cy="24" r="8" fill="none" stroke="#E0A526" stroke-width="2.5"/>
-            <circle cx="196" cy="32" r="2.8" fill="#9B1B4B"/>
-            <g fill="#E0A526" opacity="0.9">
-              <rect class="campus-window" x="26" y="56" width="25" height="25" rx="3"/>
-              <rect class="campus-window" x="68" y="56" width="25" height="25" rx="3"/>
-              <rect class="campus-window" x="299" y="56" width="25" height="25" rx="3"/>
-              <rect class="campus-window" x="341" y="56" width="25" height="25" rx="3"/>
-              <rect class="campus-window" x="146" y="54" width="27" height="27" rx="3"/>
-              <rect class="campus-window" x="219" y="54" width="27" height="27" rx="3"/>
-            </g>
-            <path class="campus-door-glow" d="M178 120 L178 86 A18 18 0 0 1 214 86 L214 120 Z" fill="#071429" stroke="#E0A526" stroke-width="1.8"/>
-            <text x="196" y="109" text-anchor="middle" fill="#EAF4FF" font-size="11" font-weight="800" font-family="Segoe UI, sans-serif">&lt;/&gt;</text>
-          </g>
-
-          <!-- Foreground Snow Drifts -->
-          <path d="M0 256 Q180 232 378 258 T760 246 L760 320 L0 320 Z" fill="url(#snowRidge)"/>
-          <path d="M0 276 Q220 252 480 280 T760 268 L760 320 L0 320 Z" fill="url(#snowFront)"/>
-
-          <!-- Wrapped Parcels in Snow -->
-          <g transform="translate(132, 240)">
-            <rect x="0" y="7" width="28" height="22" rx="3" fill="#9B1B4B"/>
-            <rect x="11.5" y="7" width="5" height="22" fill="#E0A526"/>
-            <rect x="0" y="15.5" width="28" height="5" fill="#E0A526"/>
-            <path d="M14 7 C8 0 4 4 14 7 C24 4 20 0 14 7 Z" fill="#E0A526"/>
-          </g>
-          <g transform="translate(602, 244)">
-            <rect x="0" y="7" width="26" height="20" rx="3" fill="#0B1D3A"/>
-            <rect x="10.5" y="7" width="5" height="20" fill="#E0A526"/>
-            <rect x="0" y="14.5" width="26" height="5" fill="#E0A526"/>
-          </g>
-        </svg>
-
-        <footer class="horizon-footer">
-          <span class="method-caption"><strong>BRO Learning Method</strong> — Research &amp; Outcome Oriented</span>
-          <div class="snow-status" aria-live="polite">
-            <span class="snow-status-dot" aria-hidden="true"></span>
-            <span class="snow-status-active">Snowfall active</span>
-            <span class="snow-status-paused">Snowfall paused</span>
-          </div>
-        </footer>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         RIGHT (Desktop) / BOTTOM (Mobile): Pure Frost Editorial Login Form
-         ====================================================================== -->
-    <section class="login-panel" aria-label="Student Portal Login">
-      <div class="login-wrap">
-        <header class="login-header">
-          <h1 class="login-title">Welcome to Student Portal</h1>
-          <p class="login-subtitle">Access your Brocamp account with your phone number and password.</p>
-        </header>
-
-        <form id="login-form" class="login-form" action="#login-success" method="get">
-          <!-- Phone Number Field (+91 prefix, exactly 10 digits) -->
-          <div class="field-group field-group--phone">
-            <div class="field-label-row">
-              <label class="field-label" for="phone">Phone Number</label>
-              <span class="field-hint">
-                <span class="field-hint-idle">10 digits</span>
-                <span class="field-hint-ok">10/10 ready</span>
-              </span>
-            </div>
-
-            <div class="input-shell">
-              <span class="prefix-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-                <span>+91</span>
-              </span>
-
-              <input
-                id="phone"
-                class="input-control"
-                type="tel"
-                inputmode="numeric"
-                pattern="[0-9]{10}"
-                minlength="10"
-                maxlength="10"
-                placeholder="9876543210…"
-                autocomplete="tel-national"
-                spellcheck="false"
-                autocapitalize="off"
-                aria-describedby="phone-error"
-                required
-              >
-
-              <span class="valid-check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6L9 17l-5-5"/>
-                </svg>
-              </span>
-            </div>
-
-            <!-- Hidden before typing; visible on wrong phone number -->
-            <p id="phone-error" class="phone-error" role="alert">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="8" x2="12" y2="12"/>
-                <line x1="12" y1="16" x2="12.01" y2="16"/>
-              </svg>
-              <span>Santa can’t find that number</span>
-            </p>
-          </div>
-
-          <!-- Password Field (at least 8 characters) -->
-          <div class="field-group field-group--password">
-            <div class="field-label-row">
-              <label class="field-label" for="password">Password</label>
-              <span class="field-hint">
-                <span class="field-hint-idle">At least 8 characters</span>
-                <span class="field-hint-ok">Accepted</span>
-              </span>
-            </div>
-
-            <div class="input-shell">
-              <span class="field-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
-              </span>
-
-              <input
-                id="password"
-                class="input-control"
-                type="password"
-                minlength="8"
-                placeholder="At least 8 characters…"
-                autocomplete="current-password"
-                spellcheck="false"
-                autocapitalize="off"
-                required
-              >
-
-              <span class="valid-check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6L9 17l-5-5"/>
-                </svg>
-              </span>
-            </div>
-          </div>
-
-          <div class="form-meta-row">
-            <span class="readiness-text" aria-live="polite">
-              <span class="readiness-pending">Complete both fields to unlock</span>
-              <span class="readiness-ready">Both festive garlands lit</span>
-            </span>
-
-            <a class="forgot-link" href="#forgot-password">Forgot password</a>
-          </div>
-
-          <button type="submit" class="login-btn">Log in</button>
-        </form>
-
-        <div class="login-footnote">
-          <span>Brocamp Campus Student Portal</span>
-          <span>Offline HTML &amp; CSS</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Pure CSS Forgot Password Modal -->
-  <div id="forgot-password" class="css-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
-    <div class="css-modal-card">
-      <div class="modal-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
-        </svg>
-      </div>
-      <h2 id="forgot-title">Reset Your Password</h2>
-      <p>Contact your Brocamp Campus coordinator or student support desk with your registered <strong>+91</strong> phone number to reset your password.</p>
-      <a class="modal-close-btn" href="#">Back to Login</a>
-    </div>
+<!-- Pure-CSS :target Forgot Password Guidance Sheet -->
+<div class="modal-backdrop" id="forgot" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+  <div class="modal-box">
+    <h3 id="forgot-title">Reset Student Password</h3>
+    <p>New Brocamp students must create a password using their registered 10-digit phone number. If you lost access, contact your campus coordinator or batch mentor.</p>
+    <a class="modal-close" href="#">Back to Log in</a>
   </div>
+</div>
 
-  <!-- Pure CSS Valid Submission Modal -->
-  <div id="login-success" class="css-modal" role="dialog" aria-modal="true" aria-labelledby="success-title">
-    <div class="css-modal-card">
-      <div class="modal-badge modal-badge--berry" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-      </div>
-      <h2 id="success-title">Welcome to Brocamp Campus</h2>
-      <p>Both festive garlands are glowing and your account details passed validation. Happy holidays and happy coding.</p>
-      <a class="modal-close-btn" href="#">Return to Portal</a>
-    </div>
-  </div>
 </body>
 </html>
