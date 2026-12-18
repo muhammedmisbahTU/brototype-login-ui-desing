@@ -572,23 +572,27 @@
     box-shadow: 0 32px 64px -26px rgba(11, 29, 58, 0.34);
   }
 
-  /* Organic SVG Snow Drift Caps sitting clear of top-left crest badge */
+  /* Soft snow drift tucked left of the corner Santa hat */
   .card-snow-left {
     position: absolute;
     top: -12px;
-    right: 126px;
-    width: 98px;
+    right: 92px;
+    width: 96px;
     height: 22px;
     pointer-events: none;
+    z-index: 4;
   }
 
-  .card-snow-right {
+  /* Plush Inline SVG Santa Hat draped on Top-Right Card Corner */
+  .card-corner-hat {
     position: absolute;
-    top: -11px;
-    right: 22px;
-    width: 94px;
-    height: 22px;
+    top: -38px;
+    right: -22px;
+    width: 136px;
+    height: auto;
     pointer-events: none;
+    z-index: 6;
+    filter: drop-shadow(0 8px 14px rgba(11, 29, 58, 0.22));
   }
 
   /* Top Crest Badge with Santa Hat */
@@ -1131,8 +1135,8 @@
       margin: -72px 0 14px;
     }
 
-    .card-snow-left { width: 76px; right: 98px; }
-    .card-snow-right { width: 72px; right: 16px; }
+    .card-snow-left { width: 74px; right: 72px; }
+    .card-corner-hat { width: 102px; top: -30px; right: -8px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1376,12 +1380,46 @@
   <section class="form-panel">
     <form class="card" action="#" method="get">
 
-      <!-- Snow drifts perched gently on top corners of the card (Concept 2 detail) -->
+      <!-- Soft snow drift beside the corner Santa hat -->
       <svg class="card-snow-left" viewBox="0 0 120 26" aria-hidden="true">
-        <path d="M2 22 C16 4, 42 4, 58 14 C72 6, 98 8, 114 22 Z" fill="#EAF4FF" stroke="rgba(11,29,58,0.08)" stroke-width="1"/>
+        <path d="M2 22 C18 4, 46 4, 64 14 C80 6, 100 8, 116 22 Z" fill="#EAF4FF" stroke="rgba(11,29,58,0.08)" stroke-width="1"/>
       </svg>
-      <svg class="card-snow-right" viewBox="0 0 100 24" aria-hidden="true">
-        <path d="M4 20 C22 5, 52 5, 68 14 C80 9, 90 12, 97 20 Z" fill="#EAF4FF" stroke="rgba(11,29,58,0.08)" stroke-width="1"/>
+
+      <!-- Plush Santa Hat draped on top-right corner of card -->
+      <svg class="card-corner-hat" viewBox="0 0 160 135" aria-hidden="true">
+        <defs>
+          <linearGradient id="hatCloth" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+            <stop offset="0%" stop-color="#CC2960"/>
+            <stop offset="52%" stop-color="#9B1B4B"/>
+            <stop offset="100%" stop-color="#610C2C"/>
+          </linearGradient>
+          <linearGradient id="hatFold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#580A27" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#9B1B4B" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="furTrim" x1="0.3" y1="0" x2="0.7" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="68%" stop-color="#EAF4FF"/>
+            <stop offset="100%" stop-color="#C6D8EC"/>
+          </linearGradient>
+          <radialGradient id="pomGrad" cx="38%" cy="34%" r="65%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="65%" stop-color="#EAF4FF"/>
+            <stop offset="100%" stop-color="#BFD2E8"/>
+          </radialGradient>
+        </defs>
+        <!-- Soft contact shadow on card corner -->
+        <path d="M16 58 Q68 68 118 96 L112 104 Q62 78 14 66 Z" fill="#0B1D3A" opacity="0.14"/>
+        <!-- Main draped berry fabric -->
+        <path d="M22 48 C42 8, 92 4, 114 34 C128 53, 134 78, 138 100 L120 96 C112 76, 102 68, 92 78 Z" fill="url(#hatCloth)"/>
+        <!-- Subtle top highlight sheen along crown curve -->
+        <path d="M28 45 C46 14, 86 10, 106 31" fill="none" stroke="#EA5C8D" stroke-width="3.5" stroke-linecap="round" opacity="0.48"/>
+        <!-- Natural cloth crease shadow into drooping tip -->
+        <path d="M84 44 C104 44, 118 68, 122 96 L138 100 C134 72, 122 46, 98 34 Z" fill="url(#hatFold)"/>
+        <!-- Plush curved fur cuff overlapping card edge -->
+        <path d="M14 44 C12 37, 22 33, 30 37 C46 42, 66 50, 84 60 C100 69, 116 80, 122 89 C125 94, 118 102, 110 98 C86 84, 52 68, 18 57 C11 55, 11 49, 14 44 Z" fill="url(#furTrim)" stroke="rgba(11,29,58,0.08)" stroke-width="1"/>
+        <!-- Fluffy pom-pom resting on right side edge -->
+        <circle cx="135" cy="107" r="15.5" fill="url(#pomGrad)" stroke="rgba(11,29,58,0.08)" stroke-width="1"/>
       </svg>
 
       <!-- Santa Hat Crest Badge -->
