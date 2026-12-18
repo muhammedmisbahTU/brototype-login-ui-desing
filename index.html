@@ -946,25 +946,13 @@
     border-top: 1px solid rgba(224, 165, 38, 0.35);
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 10px;
     color: var(--mid-soft);
     font-family: var(--serif);
     font-style: italic;
     font-size: 13.5px;
   }
-
-  .snow-status {
-    font-family: var(--sans);
-    font-style: normal;
-    font-size: 11px;
-    font-weight: 600;
-    color: rgba(11, 29, 58, 0.56);
-  }
-
-  .snow-status .paused { display: none; color: var(--berry); }
-  body:has(input:focus) .snow-status .active { display: none; }
-  body:has(input:focus) .snow-status .paused { display: inline; }
 
   /* =====================================================
      PURE CSS :TARGET FORGOT PASSWORD SHEET (ZERO JS!)
@@ -1512,10 +1500,6 @@
 
       <footer class="card-foot">
         <span>Merry Christmas · Brocamp</span>
-        <span class="snow-status">
-          <span class="active">Snowfall active</span>
-          <span class="paused">Snowfall paused</span>
-        </span>
       </footer>
     </form>
   </section>
