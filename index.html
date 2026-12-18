@@ -136,22 +136,32 @@
   .lights use {
     color: var(--frost);
     opacity: 0.2;
-    transition: opacity 0.45s ease, filter 0.45s ease;
+    transition: opacity 0.34s ease, filter 0.34s ease;
   }
+
+  /* Sequential left-to-right ripple ignition delays */
+  .lights use:nth-of-type(1) { transition-delay: 0s; }
+  .lights use:nth-of-type(2) { transition-delay: 0.07s; }
+  .lights use:nth-of-type(3) { transition-delay: 0.14s; }
+  .lights use:nth-of-type(4) { transition-delay: 0.21s; }
+  .lights use:nth-of-type(5) { transition-delay: 0.28s; }
+  .lights use:nth-of-type(6) { transition-delay: 0.35s; }
+  .lights use:nth-of-type(7) { transition-delay: 0.42s; }
+  .lights use:nth-of-type(8) { transition-delay: 0.49s; }
 
   @keyframes twinkle {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.68; }
+    50% { opacity: 0.62; }
   }
 
-  /* String 1 turns ON when Phone is 10 valid digits */
+  /* Sequential cascade ignition when Phone (l1) or Password (l2) is valid */
   body:has(#phone:valid) .l1 use,
   body:has(#pass:valid) .l2 use {
     opacity: 1;
     filter:
       drop-shadow(0 0 5px rgba(224, 165, 38, 0.95))
       drop-shadow(0 0 14px rgba(224, 165, 38, 0.55));
-    animation: twinkle 1.9s ease-in-out infinite;
+    animation: twinkle 2s ease-in-out infinite;
   }
 
   body:has(#phone:valid) .l1 use:nth-of-type(3n+1),
@@ -160,8 +170,15 @@
   body:has(#phone:valid) .l1 use:nth-of-type(3n+2),
   body:has(#pass:valid) .l2 use:nth-of-type(3n+2) { color: var(--berry); }
 
-  body:has(#phone:valid) .l1 use:nth-of-type(2n),
-  body:has(#pass:valid) .l2 use:nth-of-type(2n) { animation-delay: 0.65s; }
+  /* Staggered sequential shimmer wave after initial ripple */
+  body:has(#phone:valid) .l1 use:nth-of-type(1), body:has(#pass:valid) .l2 use:nth-of-type(1) { animation-delay: 0.55s; }
+  body:has(#phone:valid) .l1 use:nth-of-type(2), body:has(#pass:valid) .l2 use:nth-of-type(2) { animation-delay: 0.72s; }
+  body:has(#phone:valid) .l1 use:nth-of-type(3), body:has(#pass:valid) .l2 use:nth-of-type(3) { animation-delay: 0.89s; }
+  body:has(#phone:valid) .l1 use:nth-of-type(4), body:has(#pass:valid) .l2 use:nth-of-type(4) { animation-delay: 1.06s; }
+  body:has(#phone:valid) .l1 use:nth-of-type(5), body:has(#pass:valid) .l2 use:nth-of-type(5) { animation-delay: 1.23s; }
+  body:has(#phone:valid) .l1 use:nth-of-type(6), body:has(#pass:valid) .l2 use:nth-of-type(6) { animation-delay: 1.40s; }
+  body:has(#phone:valid) .l1 use:nth-of-type(7), body:has(#pass:valid) .l2 use:nth-of-type(7) { animation-delay: 1.57s; }
+  body:has(#phone:valid) .l1 use:nth-of-type(8), body:has(#pass:valid) .l2 use:nth-of-type(8) { animation-delay: 1.74s; }
 
   /* Ambient Gold/Berry Glow Boost across Panel when both valid */
   .ambient-unlock {
@@ -680,11 +697,12 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 0 14px;
+    padding: 0 13px;
     font-weight: 700;
     font-size: 14px;
-    background: var(--mid);
-    color: var(--frost);
+    background: transparent;
+    color: var(--mid);
+    border-right: 1.5px solid var(--border);
     flex-shrink: 0;
   }
 
@@ -694,9 +712,9 @@
     letter-spacing: 0.06em;
     padding: 2px 5px;
     border-radius: 4px;
-    background: rgba(234, 244, 255, 0.16);
-    color: var(--gold);
-    border: 1px solid rgba(224, 165, 38, 0.45);
+    background: rgba(11, 29, 58, 0.05);
+    color: var(--mid-soft);
+    border: 1px solid rgba(11, 29, 58, 0.16);
   }
 
   input {
@@ -1227,21 +1245,21 @@
             fill="none" stroke="#EAF4FF" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>
     </svg>
 
-    <!-- Two Compulsory Festive Bulb Strings -->
+    <!-- Two Compulsory Festive Bulb Strings (Staggered Sweeping Swags + Sequential Wave) -->
     <svg class="lights" viewBox="0 0 600 94" aria-hidden="true">
       <g class="l1">
-        <path class="wire" d="M0 6 Q75 40 150 6 Q225 40 300 6 Q375 40 450 6 Q525 40 600 6"/>
-        <use href="#bulb" x="37.5"  y="6.75"/><use href="#bulb" x="112.5" y="6.75"/>
-        <use href="#bulb" x="187.5" y="6.75"/><use href="#bulb" x="262.5" y="6.75"/>
-        <use href="#bulb" x="337.5" y="6.75"/><use href="#bulb" x="412.5" y="6.75"/>
-        <use href="#bulb" x="487.5" y="6.75"/><use href="#bulb" x="562.5" y="6.75"/>
+        <path class="wire" d="M0 6 Q75 38 150 6 Q225 38 300 6 Q375 38 450 6 Q525 38 600 6"/>
+        <use href="#bulb" x="37.5"  y="6"/><use href="#bulb" x="112.5" y="6"/>
+        <use href="#bulb" x="187.5" y="6"/><use href="#bulb" x="262.5" y="6"/>
+        <use href="#bulb" x="337.5" y="6"/><use href="#bulb" x="412.5" y="6"/>
+        <use href="#bulb" x="487.5" y="6"/><use href="#bulb" x="562.5" y="6"/>
       </g>
-      <g class="l2" transform="translate(0 44)">
-        <path class="wire" d="M0 6 Q75 40 150 6 Q225 40 300 6 Q375 40 450 6 Q525 40 600 6"/>
-        <use href="#bulb" x="37.5"  y="6.75"/><use href="#bulb" x="112.5" y="6.75"/>
-        <use href="#bulb" x="187.5" y="6.75"/><use href="#bulb" x="262.5" y="6.75"/>
-        <use href="#bulb" x="337.5" y="6.75"/><use href="#bulb" x="412.5" y="6.75"/>
-        <use href="#bulb" x="487.5" y="6.75"/><use href="#bulb" x="562.5" y="6.75"/>
+      <g class="l2">
+        <path class="wire" d="M0 24 Q100 72 200 28 Q300 70 400 24 Q500 72 600 22" opacity="0.72"/>
+        <use href="#bulb" x="56"  y="31.7"/><use href="#bulb" x="136" y="34.7"/>
+        <use href="#bulb" x="228" y="26.0"/><use href="#bulb" x="300" y="36.0"/>
+        <use href="#bulb" x="372" y="23.2"/><use href="#bulb" x="450" y="29.9"/>
+        <use href="#bulb" x="544" y="30.3"/>
       </g>
     </svg>
 
